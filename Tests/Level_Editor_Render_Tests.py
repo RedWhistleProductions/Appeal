@@ -2,16 +2,16 @@
 from pathlib import Path
 import os,shutil,subprocess,tempfile,uuid
 root=Path(__file__).resolve().parent.parent
-base='Utilities/Game_Editor/Level_Editor'
-script=root/'Resources/Appeal'/base/('Render_Test_'+uuid.uuid4().hex+'.Appeal')
+base='Utilities/Game_Editor/Level_Editor_2D'
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Render_Test_'+uuid.uuid4().hex+'.Appeal')
 frame_script=script.with_name('Frame_'+uuid.uuid4().hex+'.Appeal')
 try:
  with tempfile.TemporaryDirectory(prefix='Level_Render_',dir=root/'Tests') as temp:
     folder=Path(temp);images=folder/'Graphics/Sprites/Examples';images.mkdir(parents=True)
-    shutil.copyfile(root/'Resources/Graphics/Sprites/Examples/Place_Holder_Tiles.png',images/'Place_Holder_Tiles.png')
+    shutil.copyfile(root/'Resources/Examples/Getting_Started/Graphics/Sprites/Examples/Place_Holder_Tiles.png',images/'Place_Holder_Tiles.png')
     exe=folder/'Check.exe'
     objects=[str(p) for p in (root/'Obj/Windows').glob('*.o') if p.name!='main.o']
-    deps=root/'Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/windows-x64'
+    deps=root/'Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/windows-x64'
     subprocess.run(['g++','-std=c++17','-pthread','-ISource','-I'+str(deps/'include/SDL2'),'Tests/Level_Editor_Render_Tests.cpp',*objects,'-L'+str(deps/'lib'),'-lSDL2','-lopengl32','-o',str(exe)],cwd=root,check=True)
     script.write_text('Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Files Appeal_Standard_Files\nAdd_Dynamic_Module Storage Appeal_SQLite_Storage\nAdd_Dynamic_Module World Appeal_Standard_World\n'+
         f'Storage Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\n'+

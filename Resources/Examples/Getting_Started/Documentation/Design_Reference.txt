@@ -1,0 +1,220 @@
+Appeal / Bananas Design Reference
+Recorded: 2026-10-18
+
+Purpose
+-------
+Local reference for agreed design choices and future discussion. Record future
+design decisions here, updating superseded choices rather than treating every
+proposal as accepted. This file is intentionally excluded from Git.
+These notes distinguish implemented behavior from future design work.
+
+Current scope
+-------------
+Simplify animation scripting, starting with 2D and allowing later 3D support.
+The user subsequently authorized implementing animation support in the Graphics
+module, Test plugin, and SDL plugin. Actor composition and collision details
+remain future reference, outside the immediate animation work.
+
+Animation structure and playback
+--------------------------------
+Use an Animations base class with Animations_2D and Animations_3D derived classes.
+Keep the public function names consistent to simplify learning Appeal.
+Encapsulate a Named List called Animations. Each animation node contains a
+Named List of frames. Examples: Standing, Walking, Melee, Ranged.
+Standing is the first animation. Reset returns to Standing and its first frame.
+Named Lists are circular by default, so ordinary frame playback loops.
+State-aware update logic handles actions that should not loop, including
+holding a final frame or changing animation when appropriate.
+
+Provide loading support for sprite-sheet animations, eliminating the need for
+scripts to extract and switch individual frame textures. The exact loading
+signature and metadata format remain undecided.
+
+The rendering loop drives animation updates. Use the current animation's FPS
+when specified, otherwise default to the rendering window's FPS. Script code
+should not need a separate frame-switching loop for each animation.
+The renderer-facing animation operation is Paste(int x, int y, int z), replacing
+the previously proposed Get_Frame name. It updates playback internally and
+provides the appropriate rendering result. Exact return types remain undecided.
+3D uses a variation of the class for its animation data and poses.
+
+Actor and Part interface
+------------------------
+Part is the proposed replacement name for the older Bananas Object class.
+Both Actor and Part use the familiar position/orientation interface.
+Store X, Y, Z, Turn, Tilt, and Pitch.
+
+C++ interface:
+  Move(x, y, z): update position without displaying anything.
+  Rotate(turn, tilt, pitch): update orientation without displaying anything.
+  Paste(): display using all stored position and orientation values.
+  Paste(int x, int y, int z): call Move, then the no-argument Paste.
+
+Initial Appeal interface exposes only Rotate and Paste with X, Y, Z:
+  Graphics Rotate Adam 0 0 0
+  Graphics Paste Adam 176 204 0
+Do not expose Move, no-coordinate Paste, or a separate Paste_At command yet.
+If Appeal gains function overloading, Move and no-coordinate Paste can then
+be exposed. Overloading itself is undecided and should not delay this work
+or Appeal's release.
+
+Composition and shared graphics (future work)
+--------------------------------------------
+An Actor contains separate Part instances, such as Body, Head, and equipment.
+Each Part has its own position and orientation relative to its Actor, allowing
+individual movement while remaining attached. Actor transforms carry the parts
+with them, including rotation of their relative position offsets.
+
+Pointers belong to the Parts and refer to shared graphic data; Actors do not
+share a single mutable Part instance. Each Part keeps independent instance and
+playback state, while graphic resources can be stored once and reused.
+Swap referenced graphics to replace a regular head with a helmeted head or a
+body with an armored body. Parts also work independently for levels and items.
+Nested part-to-part attachment was suggested but is not a settled requirement.
+
+Collision (future work, outside current scope)
+---------------------------------------------
+Each Part has its own hitbox. A collision detection object has a mode variable
+and one collision-checking interface that dispatches to the selected algorithm.
+
+Modes:
+  Box: rectangular/cubic bounds.
+  Ellipsoid: independent radii along the axes; ellipse in 2D. This is the
+    accurate name for the older "spherical" mode. It offers a closer fit for
+    rounded graphics than boxes, at lower cost than pixel-accurate detection.
+  Pixel accurate: run the box test first; perform the detailed test only if
+    the box test succeeds.
+
+The older Bananas system used pixel-accurate detection in both 2D and 3D,
+especially for custom 3D GUIs. Those GUIs were generally 2D graphics rendered
+in a 3D environment, with the option of truly 3D elements retained. Do not
+restrict the design to pixel testing only in a 2D environment. Exact detailed
+collision behavior for fully volumetric elements remains to be designed.
+
+Open implementation details
+---------------------------
+3D pose/result types, 3D loading, Actor composition, and script-level gameplay
+state hooks still need design before implementation.
+
+Initial 2D implementation decisions (2026-10-18)
+-----------------------------------------------
+Load_Animation Name Animation File Width Height First Count loads a sequence
+from a whole PNG under Graphics/Sprites. First is a zero-based row-major cell
+index. Cells have no margins/spacing and must exactly tile the sheet.
+Set_Animation selects a sequence; selecting the already active one keeps playing.
+Reset_Animation selects the first loaded sequence and restarts its first frame.
+Set_Animation_FPS Name Animation FPS uses zero to inherit Graphics Set_FPS.
+The existing plugin has a shared window FPS setting; this change does not add
+independent per-window frame scheduling.
+Set_Animation_Mode Name Animation Mode supports Loop, Hold, and Reset.
+The C++ On_Complete hook allows state-driven completion handling.
+Animation_Frame and Current_Animation expose playback state without advancing it.
+
+Playback uses monotonic elapsed time with catch-up and one update per render
+cycle, including when multiple windows render an asset. The first render after
+load, switch, or reset displays the first frame. Each asset owns its player;
+whole-sheet GPU textures are shared by path and sampled using frame rectangles.
+Loading alone does not submit an asset. Paste X Y Z makes it persist in the
+existing retained renderer; Render and Wait_Until_Close advance it automatically.
+Rotate stores Turn/Tilt/Pitch; Tilt maps to the existing Roll axis for 2D.
+The current sprite renderer is screen-space: Turn/Pitch do not tilt a sprite in
+3D, and Z is stored but does not provide sprite depth sorting.
+
+Part provides Move, Rotate, Paste(), and Paste(int,int,int) in C++.
+Appeal exposes Rotate and only the coordinate-taking Paste. No Paste_At added.
+Animations_3D is an abstract extension point, not a working 3D clip player.
+Multipart Actor assembly and collision remain unimplemented future work.
+See Modules/Appeal_Module_Graphics/Docs/Animations.md for API details.
+
+Combined animation and music example (2026-10-19)
+------------------------------------------------
+Combine independent features through one Appeal window and one Render/Update
+loop. Sequential Run calls to standalone examples wait for each example's window
+loop to finish. Shared character setup and music-control functions now live in
+separate scripts that return without creating their own window or event loop.
+Examples/Animation_Music_Player displays characters below a normal GUI panel at
+the top, allowing music control while animation continues. A fullscreen GUI
+panel would obscure the scene. No module or plugin changes are needed.
+
+Character animation selectors (2026-10-19)
+-----------------------------------------
+The combined controls panel has separate Adam and Eve dropdowns for Standing
+and Walking, the animations currently loaded by Setup_Characters. Each selector
+uses its own GUI name and callback to select only that character's animation.
+Selection changes call Set_Animation; drawing the controls does not restart
+playback each frame. Add matching loaded sequences and dropdown entries together
+when expanding the available animations. Implemented entirely in Appeal script.
+
+Standard arithmetic and movement controls (2026-10-19)
+-----------------------------------------------------
+Basic math belongs in Appeal's standard dictionary. Add, Subtract, Multiply,
+and Divide each take two operands and return one value through expressions.
+Use double precision, fractional division, strict numeric validation, and errors
+for zero divisors or nonfinite results. Complex math is deferred to an extension.
+The combined example now stores independent X, Y, and Speed variables for Adam
+and Eve. Each arrow button adds/subtracts speed and calls Paste. Speed starts
+at 10 pixels per click and is adjustable from 1 to 50. Controls use Adam/Eve tabs
+within the top panel to keep the character controls compact. No Graphics plugin
+changes are required, and there is no automatic movement or edge clamping.
+
+SDL2 Input installation (2026-10-19)
+-----------------------------------
+Enable Appeal_SDL2_Input through Setup/Config. Scripts call Input Update with
+their control-set name each frame. Input and Graphics share SDL2 and its event
+queue: Input observes wheel/controller events without consuming them, allowing
+GUI scrolling and window-close handling to continue in Graphics. Local builds
+reuse Graphics' SDL2 2.32.8 development files and the shared runtime beside the
+host executable. Physical input devices still require interactive testing.
+
+Keyboard movement bindings (2026-10-19)
+--------------------------------------
+The combined example maps W/A/S/D to Adam's up/left/down/right callbacks and
+arrow keys to Eve's corresponding callbacks. These are the same functions used
+by the GUI buttons, so each character's speed slider controls both input methods.
+Set_Key_Down triggers once per press, not continuously while held. Keyboard
+input requires focus on the example window. No plugin changes are needed.
+
+Controller movement bindings (2026-10-19)
+----------------------------------------
+The combined example maps SDL DPad_Up/Left/Down/Right to Adam's existing movement
+callbacks. Open_Controller -1 enables automatic opening of currently connected
+and subsequently added controllers. Global bindings avoid assuming a stable
+Bluetooth device index and apply to any recognized SDL game controller.
+Input Update Default processes connection/removal events each frame. Each D-pad
+press moves one step using Adam's speed; holding does not continuously move him.
+Close_Controller -1 disables auto-opening on exit. Switch Pro Bluetooth operation
+and reconnect behavior require testing with the user's physical controller.
+
+Mapped axes, adjustable dead zone, and repeat (2026-10-19)
+--------------------------------------------------------
+The user confirmed Switch Pro Bluetooth connection and reconnection work.
+All controller axis queries/callbacks now map to -100..100 instead of raw SDL
+units. Set_Controller_Deadzone accepts 0..99 percent (default 24); values inside
+the center dead zone become zero and remaining travel spans the full range.
+This setting currently applies to all controllers. Axis-range thresholds use
+the mapped units too. Trigger axes occupy the nonnegative portion.
+Per-binding repeat commands exist for keys, mouse buttons, global controller
+buttons, and controller-specific buttons. Default is off; enabled callbacks fire
+on press and then every 100 ms while held, without changing Pressed/Released.
+Adam's tab provides a D-pad repeat checkbox and dead-zone slider. His left stick
+adds mapped Callback_Value directly to X/Y then calls Paste, without using
+Adam_Speed or a speed modifier. This is per-update movement; time-based tuning
+and speed modifiers are deferred to Mechanics. Full deflection can still move
+100 pixels per update. GUI button speed and keyboard behavior stay independent.
+
+Reusable GUI scripts (2026-10-19)
+---------------------------------
+Resources/Appeal/GUIs is the reusable GUI script folder (the actual folder name
+is plural). Apps run these scripts to add a GUI to their existing graphics
+window. GUI scripts do not own module setup, the window, or the render loop.
+CONFIG_Controller.Appeal creates a Controller Configuration panel with one
+Unassigned dropdown for each standard controller button, both triggers, and
+optional Capture/Share, touchpad click, and four paddles. Mechanics will later
+supply function names and binding behavior; this initial GUI binds no input.
+Face-button labels follow SDL positions, which differ from Nintendo lettering.
+Triggers require axis handling and optional buttons need future Input support.
+Call CONFIG_Controller_GUI to rebuild the panel, or embed
+CONFIG_Controller_Controls within an existing GUI window. Current GUI_Begin
+replaces the queued GUI commands, so embedding is required when composing it
+with other controls in the same frame. Widget names use CONFIG_Controller_
+prefixes so each dropdown keeps independent selection state.

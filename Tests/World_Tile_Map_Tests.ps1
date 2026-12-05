@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path $PSScriptRoot -Parent
-$World = Join-Path $Root 'Resources/Modules/Appeal_Module_World'
+$World = Join-Path $Root 'Modules/Appeal_Module_World'
 & make -C (Join-Path $World 'Appeal_Standard_World') -j4 all test
 if ($LASTEXITCODE -ne 0) { throw 'World native tests/build failed.' }
 & make -C $World -j4

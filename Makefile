@@ -41,12 +41,10 @@ TARGET = $(BIN_DIR)/Appeal$(EXE_EXT)
 all: $(TARGET)
 
 install: $(TARGET)
-	mkdir -p $(DESTDIR)$(LIBDIR)
-	mkdir -p $(DESTDIR)$(BINDIR)
-	mkdir -p $(DESTDIR)$(DATADIR)
+	mkdir -p $(DESTDIR)$(LIBDIR) $(DESTDIR)$(BINDIR)
 	cp $(TARGET) $(DESTDIR)$(LIBDIR)/Appeal$(EXE_EXT)
-	cp -R Resources $(DESTDIR)$(DATADIR)/
-	printf '#!/bin/sh\nUSER_RESOURCE_FOLDER="$${APPEAL_RESOURCE_FOLDER:-$$HOME/Documents/Appeal/Resources}"\nif [ ! -f "$$USER_RESOURCE_FOLDER/Appeal/Main.Appeal" ]; then\n    mkdir -p "$$USER_RESOURCE_FOLDER"\n    cp -R "$(DATADIR)/Resources/." "$$USER_RESOURCE_FOLDER/"\nfi\nAPPEAL_RESOURCE_FOLDER="$$USER_RESOURCE_FOLDER" exec "$(LIBDIR)/Appeal$(EXE_EXT)" "$$@"\n' > $(DESTDIR)$(BINDIR)/appeal
+	cp -R Modules Plugins Extensions Resources Apps $(DESTDIR)$(LIBDIR)/
+	printf '#!/bin/sh\nAPPEAL_HOME="$(LIBDIR)" exec "$(LIBDIR)/Appeal$(EXE_EXT)" "$$@"\n' > $(DESTDIR)$(BINDIR)/appeal
 	chmod +x $(DESTDIR)$(BINDIR)/appeal
 
 # Link object files to create the executable

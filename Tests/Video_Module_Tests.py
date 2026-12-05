@@ -2,9 +2,9 @@
 from pathlib import Path
 import os,re,subprocess,tempfile,uuid
 root=Path(__file__).resolve().parent.parent
-video=root/'Resources/Modules/Appeal_Module_Video'
+video=root/'Modules/Appeal_Module_Video'
 ffmpeg=video/'Appeal_FFmpeg_Video/.deps/ffmpeg/bin/ffmpeg.exe'
-script=root/'Resources/Appeal/Test'/('Video_Check_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Resources/Examples/Getting_Started/Appeal/Test'/('Video_Check_'+uuid.uuid4().hex+'.Appeal')
 def run(body):
     script.write_text(body+'\nDone\n')
     result=subprocess.run([str(root/'Appeal.exe'),'Test/'+script.stem],cwd=root,capture_output=True,text=True,timeout=15)

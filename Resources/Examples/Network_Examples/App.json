@@ -1,0 +1,8 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Network_Examples",
+  "name": "Network Examples",
+  "type": "Other",
+  "entry": "Appeal/Examples/Network/Chat_Client.Appeal",
+  "version": "0.1.0"
+}

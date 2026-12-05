@@ -13,7 +13,7 @@ template<class T> T Function(HMODULE Plugin, const char* Name) {
     return reinterpret_cast<T>(Address);
 }
 int main(int argc, char** argv) {
-    auto Plugin = LoadLibraryA("Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");
+    auto Plugin = LoadLibraryA("Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");
     REQUIRE(Plugin);
     auto Add = Function<void(*)(std::string,std::string,int,int)>(Plugin,"Add_Window");
     auto Load = Function<bool(*)(std::string,std::string,std::string,int,int,int,int)>(Plugin,"Load_Animation");

@@ -8,7 +8,7 @@ import tempfile
 import uuid
 
 root = Path(__file__).resolve().parent.parent
-script = root / 'Resources/Appeal/Test' / ('Storage_Setup_' + uuid.uuid4().hex + '.Appeal')
+script = root / 'Resources/Examples/Getting_Started/Appeal/Test' / ('Storage_Setup_' + uuid.uuid4().hex + '.Appeal')
 
 def run(body):
     script.write_text('Add_Dynamic_Module Storage Appeal_SQLite_Storage\n' + body + '\nDone\n')
@@ -38,9 +38,9 @@ try:
             assert db.execute('SELECT COUNT(*) FROM Character_Sprite_Sheets').fetchone()[0] == 28
             assert not db.execute('PRAGMA foreign_key_check').fetchall()
             for file, metadata in db.execute('SELECT File, Metadata_File FROM Character_Sprite_Sheets'):
-                assert (root / 'Resources/Graphics/Sprites' / file).is_file(), file
+                assert (root / 'Resources/Examples/Getting_Started/Graphics/Sprites' / file).is_file(), file
                 if metadata:
-                    assert (root / 'Resources/Graphics/Sprites' / metadata).is_file(), metadata
+                    assert (root / 'Resources/Examples/Getting_Started/Graphics/Sprites' / metadata).is_file(), metadata
             db.execute("UPDATE Characters SET Default_Sprite_Sheet='Eve_Actions_Top_Down' WHERE Name='Eve'")
 
             db.execute("INSERT INTO Save_Slots(ID, Name, Scene) VALUES(1, 'Check', 'Camp')")

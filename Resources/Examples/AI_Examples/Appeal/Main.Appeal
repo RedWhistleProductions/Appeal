@@ -1,0 +1,8 @@
+Add_Dynamic_Module AI Appeal_Recast_BehaviorTree_AI
+AI Use Example Default
+AI Event Example PlayerSeen
+AI Decide Example
+AI Think Example
+AI Release Example
+Print "AI decision example completed."
+Done

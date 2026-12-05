@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
-$plugin = Join-Path $root 'Resources/Modules/Appeal_Module_Input/Appeal_SDL2_Input'
+$plugin = Join-Path $root 'Plugins/Input/Appeal_SDL2_Input'
 $deps = Join-Path $plugin '.deps/windows-x64'
 $test = Join-Path $env:TEMP ('Appeal_Input_Events_' + [guid]::NewGuid().ToString('N') + '.exe')
 $previousPath = $env:PATH

@@ -48,11 +48,29 @@ If no script path is provided, Appeal runs `Main.Appeal` from its resource folde
 
 ## Reusable Appeal Libraries
 
-Reusable Appeal scripts live in `Resources/Libraries`, with subfolders organized
+Reusable Appeal scripts live in `Resources/Examples/Getting_Started/Appeal/Libraries`, with subfolders organized
 by purpose. Load them with `Run Libraries/Game/Runtime`, for example. Library
 paths resolve from the configured resource folder, so callers do not need to
-depend on their working directory. See [Libraries](Resources/Libraries/README.md).
+depend on their working directory. See [Libraries](Resources/Examples/Getting_Started/Appeal/Libraries/README.md).
 
 ## Documentation
 
+Compile a project into one `.AppealC` script with
+`Appeal --compile path/to/project` (starts at `Main.Appeal`), then run the
+result with Appeal. See [script compilation](Docs/Compilation.md) for options,
+preprocessing behavior, and initial limitations.
+
 Open [Appeal HTML documentation](Docs/index.html) for the language reference, module API standard, and module functions and globals.
+
+
+## App-owned project layout
+
+Apps now own their scripts and resources under `Apps/Game`, `Apps/Utility`, and
+`Apps/Other`. Native components live in top-level `Modules`, `Plugins`, and
+`Extensions`; installation examples and documentation live in `Resources/Examples`.
+See [resource layout and package workflow](Docs/Resource_Layout.md).
+
+Start Browser with `Appeal.exe`, or open a project folder / App.json / ZIP directly.
+Open Kingdoms Unknown assets in the editor with
+`Appeal.exe Apps/Utility/Game_Editor --project Apps/Game/Kingdoms_Unknown`.
+Its gameplay script has not been started.

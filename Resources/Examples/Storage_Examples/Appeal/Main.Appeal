@@ -1,0 +1,7 @@
+Add_Dynamic_Module Storage Appeal_SQLite_Storage
+Storage Open_Memory Example
+Storage Execute_SQL "CREATE TABLE Stats (Name TEXT PRIMARY KEY,Value INTEGER);"
+Storage Set_Field Stats Name Health Value 100
+Print (Storage Get_Field Stats Name Health Value)
+Storage Close Example
+Done

@@ -3,7 +3,7 @@ from pathlib import Path
 from contextlib import closing
 import os,sqlite3,subprocess,tempfile,struct,zlib
 root=Path(__file__).resolve().parents[1]
-deps=root/'Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps'
+deps=root/'Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps'
 with tempfile.TemporaryDirectory(prefix='Quiz_Render_',dir=root/'Tests') as temp:
     folder=Path(temp);setup=folder/'Setup.Appeal';frame=folder/'Frame.Appeal';exe=folder/'Check.exe';shot=folder/'Result.ppm'
     setup.write_text('''

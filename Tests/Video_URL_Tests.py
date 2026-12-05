@@ -18,7 +18,7 @@ class Handler(BaseHTTPRequestHandler):
         try:self.wfile.write(payload[start:end+1])
         except (BrokenPipeError,ConnectionResetError):pass
     def log_message(self,*args):pass
-script=root/'Resources/Appeal/Test'/('Video_URL_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Resources/Examples/Getting_Started/Appeal/Test'/('Video_URL_'+uuid.uuid4().hex+'.Appeal')
 server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
 thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
 try:

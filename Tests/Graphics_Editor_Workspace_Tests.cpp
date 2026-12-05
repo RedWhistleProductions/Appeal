@@ -12,7 +12,7 @@
 template<class T>T Fn(HMODULE p,const char*n){auto f=GetProcAddress(p,n);CHECK(f);return reinterpret_cast<T>(f);}
 int main(int argc,char**argv){
  CHECK(argc>1);
- auto p=LoadLibraryA("Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");CHECK(p);
+ auto p=LoadLibraryA("Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");CHECK(p);
  Fn<void(*)(std::string)>(p,"Set_Paths")(argv[1]);
  Fn<void(*)(std::string,int)>(p,"Add_Full_Screen_Window")("Main",0);
  SDL_Window* w=SDL_GetWindowFromID(1);CHECK(w);CHECK(SDL_GetWindowFlags(w)&SDL_WINDOW_FULLSCREEN_DESKTOP);

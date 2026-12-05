@@ -2,8 +2,8 @@
 from pathlib import Path
 import os,re,shutil,subprocess,sys,tempfile,uuid
 root=Path(__file__).resolve().parent.parent
-base=root/'Resources/Modules/Appeal_Module_Security'
-script=root/'Resources/Appeal/Test'/('Security_'+uuid.uuid4().hex+'.Appeal')
+base=root/'Modules/Appeal_Module_Security'
+script=root/'Resources/Examples/Getting_Started/Appeal/Test'/('Security_'+uuid.uuid4().hex+'.Appeal')
 def run(command,**kwargs):
     p=subprocess.run(command,cwd=root,capture_output=True,text=True,timeout=90,**kwargs)
     assert p.returncode==0 and not p.stderr,(p.stdout,p.stderr)

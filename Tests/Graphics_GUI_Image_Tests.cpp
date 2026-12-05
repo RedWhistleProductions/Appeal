@@ -7,7 +7,7 @@
 #define CHECK(x) do { if(!(x)) { std::cerr << "Failed: " #x << " at " << __LINE__ << '\n'; std::exit(1); } } while(false)
 template<class T> T Fn(HMODULE p,const char* name) {auto f=GetProcAddress(p,name);CHECK(f);return reinterpret_cast<T>(f);}
 int main() {
- auto p=LoadLibraryA("Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");CHECK(p);
+ auto p=LoadLibraryA("Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");CHECK(p);
  Fn<void(*)(std::string,std::string,int,int)>(p,"Add_Window")("Main","GUI preview check",400,300);
  Fn<void(*)(bool)>(p,"Set_GUI_Docking")(false);
  Fn<void(*)(bool)>(p,"Set_GUI_Visible")(true);

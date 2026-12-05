@@ -147,6 +147,10 @@ int main(int argc, char **argv)
         Run_Tokens({"Print(Add", "nan", "1)"}, "", "finite number");
         Run_Tokens({"Print(Multiply", "1e308", "1e308)"}, "", "out of range");
         Run_Tokens({"Print(Subtract", "1)"}, "", "Missing argument");
+        Run_Tokens({"Print(Random", "7", "7)"}, "7\n");
+        Run_Tokens({"Print(Random", "1.5", "2)"}, "", "requires an int");
+        Run_Tokens({"Print(Random", "2147483648", "2)"}, "", "requires an int");
+        Run_Tokens({"Print(Random", "1)"}, "", "Missing argument");
         Tick = 0;
         Run_Tokens({"Loop", "While", "(Test", "Tick)", "<", "3", "{", "Print", "tick", "}"}, "tick\ntick\n");
         Check(Tick == 3, "Loop expression was not reevaluated");

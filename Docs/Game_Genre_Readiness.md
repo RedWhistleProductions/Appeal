@@ -2,9 +2,9 @@
 
 ## Genre Arcade integration (2026-11-09)
 
-[Bananas Genre Arcade](../Resources/Appeal/Games/Genre_Arcade/README.md) now offers
+[Bananas Genre Arcade](../Apps/Game/Genre_Arcade/Appeal/Games/Genre_Arcade/README.md) now offers
 23 short ruleset challenges plus a bounded sandbox challenge using current assets.
-All 31 categories appear in its [coverage table](../Resources/Appeal/Games/Genre_Arcade/Coverage.md).
+All 31 categories appear in its [coverage table](../Apps/Game/Genre_Arcade/Appeal/Games/Genre_Arcade/Coverage.md).
 Seven categories still have no playable demo: rhythm, four 3D categories and the
 two online categories. Several playable challenges deliberately simplify movement,
 physics, shooting or simulation; their limits are listed in the game's README.
@@ -94,7 +94,7 @@ example of a lower-scoring one.
 implemented and demonstrated together: beginning, playable loop, outcomes or
 continuation, restart, and save/load when that game requires it. New requirements
 can still emerge afterward. Trivia/quiz reaches this threshold for the basic
-single-player game defined in [Five Questions](../Resources/Appeal/Games/Five_Questions/README.md).
+single-player game defined in [Five Questions](../Apps/Game/Five_Questions/Appeal/Games/Five_Questions/README.md).
 This is a demonstrated capability, not a claim that every trivia feature exists.
 
 The first playable genre goal is met. Subsequent work added tested foundations
@@ -105,6 +105,6 @@ NPC AI should begin with
 a simple finite state machine; genetic algorithms and neural networks are later
 directions.
 
-References: [runtime](Game_Runtime.html), [scenes](../Resources/Libraries/Game/Scenes.md),
-[menus](../Resources/Libraries/Game/Menus.md), [saves](../Resources/Libraries/Game/Saves.md),
+References: [runtime](Game_Runtime.html), [scenes](../Resources/Examples/Getting_Started/Appeal/Libraries/Game/Scenes.md),
+[menus](../Resources/Examples/Getting_Started/Appeal/Libraries/Game/Menus.md), [saves](../Resources/Examples/Getting_Started/Appeal/Libraries/Game/Saves.md),
 and [deferred C++ recommendations](CPP_Recommendations.md).

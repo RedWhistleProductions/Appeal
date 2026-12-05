@@ -3,12 +3,12 @@ from pathlib import Path
 import subprocess,tempfile,uuid
 root=Path(__file__).resolve().parent.parent
 base='Utilities/Game_Editor/Appeal_IDE'
-script=root/'Resources/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
 def run(folder,body,host=False):
     setup='Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Input Appeal_SDL2_Input\nAdd_Dynamic_Module Files Appeal_Standard_Files\n'
     if host:setup+='Add_Dynamic_Module Storage Appeal_SQLite_Storage\nAdd_Dynamic_Module World Appeal_Standard_World\n'
     setup+=f'Files Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\n'
-    if host:setup+=f'Storage Set_Paths "{folder.as_posix()}"\nRun Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog\nRun Utilities/Game_Editor/Level_Editor/Tile_Editor/Editor\nRun Utilities/Game_Editor/Level_Editor/Editor\nRun Utilities/Game_Editor/Editor\n'
+    if host:setup+=f'Storage Set_Paths "{folder.as_posix()}"\nRun Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog\nRun Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Editor\nRun Utilities/Game_Editor/Level_Editor_2D/Editor\nRun Utilities/Game_Editor/Editor\n'
     script.write_text(setup+f'Run {base}/Editor\n'+body+'\nGraphics Close_All\nDone\n',encoding='utf-8')
     result=subprocess.run([str(root/'Appeal.exe'),base+'/'+script.stem],cwd=root,capture_output=True,text=True,encoding='utf-8',timeout=30)
     assert result.returncode==0 and not result.stderr,(result.stdout,result.stderr)
@@ -200,8 +200,8 @@ Print Var IDE_Exit_Pending
     assert out==['0','0','1','1','C:/Windows/Fonts/consolaz.ttf','1','0','1','File saved.',source.as_posix(),'IDE','1','1','1','0','0','0','1','1','0','0'],out
     assert (folder/'Exit_Saved.Appeal').read_text()=='Exit_Save_Text'
     assert (folder/'GUI_Saved.Appeal').read_text(encoding='utf-8')==large_text
-    for path,counter,needle in [('Appeal_IDE','IDE','Run Utilities/Game_Editor/Appeal_IDE/Editor'),('', 'TE','Run "Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog"')]:
-        main=(root/'Resources/Appeal/Utilities/Game_Editor'/path/'Main.Appeal').read_text()
+    for path,counter,needle in [('Appeal_IDE','IDE','Run Utilities/Game_Editor/Appeal_IDE/Editor'),('', 'TE','Run "Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog"')]:
+        main=(root/'Apps/Utility/Game_Editor/Appeal/Utilities/Game_Editor'/path/'Main.Appeal').read_text()
         main=main.replace(needle,f'Files Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\n'+(f'Storage Set_Paths "{folder.as_posix()}"\n' if not path else '')+needle)
         loop=f'Loop While Var {counter}_Running == 1' if path else 'Loop While Var TE_Open == 1'
         main=main.replace(loop,'Set_Var IDE_Tick 0\nLoop While Var IDE_Tick < 2').replace('    Graphics Update','    Graphics Update\n    Set_Var IDE_Tick (Add Var IDE_Tick 1)')

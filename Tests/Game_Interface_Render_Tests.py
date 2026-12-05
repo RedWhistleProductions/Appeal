@@ -2,7 +2,7 @@
 from pathlib import Path
 import os, subprocess, tempfile
 root=Path(__file__).resolve().parents[1]
-deps=root/'Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps'
+deps=root/'Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps'
 with tempfile.TemporaryDirectory(prefix='Game_UI_',dir=root/'Tests') as temp:
     folder=Path(temp); setup=folder/'Setup.Appeal'; frame=folder/'Frame.Appeal'; exe=folder/'Check.exe'
     setup.write_text('''

@@ -2,13 +2,13 @@
 
 ## Game integration checkpoint — 2026-11-09
 
-[Bananas Genre Arcade](../Resources/Appeal/Games/Genre_Arcade/README.md) combines
+[Bananas Genre Arcade](../Apps/Game/Genre_Arcade/Appeal/Games/Genre_Arcade/README.md) combines
 existing runtime, profile/settings, combat, FSM, inventory/crafting and generation
 libraries with current art/audio in a hub of 24 short challenges. Every challenge
 has a tested completion and replay path, and medals persist across processes.
 The native UI suite renders all 31 catalog entries and exercises keyboard/mouse
 launch, story completion, lane movement/fire, pause, replay and hub navigation.
-Its [coverage table](../Resources/Appeal/Games/Genre_Arcade/Coverage.md) distinguishes
+Its [coverage table](../Apps/Game/Genre_Arcade/Appeal/Games/Genre_Arcade/Coverage.md) distinguishes
 23 basic ruleset challenges, a bounded sandbox prototype and seven unimplemented
 genre demos. Simplified challenge rules do not close the open native/game-system
 requirements below. No production C++ changed and no readiness score was raised.
@@ -51,12 +51,12 @@ C++ files added under Tests are test harnesses only.
 
 ## Where to use the new scripts
 
-The [Libraries catalog](../Resources/Libraries/README.md) lists each component and
+The [Libraries catalog](../Resources/Examples/Getting_Started/Appeal/Libraries/README.md) lists each component and
 its adjacent usage guide. [C++ recommendations](CPP_Recommendations.md) contains
 the exact native gaps, script workarounds and acceptance checks. No placeholder
 implementation is counted as a completed advanced feature.
 
-The complete [Five Questions game](../Resources/Appeal/Games/Five_Questions/README.md)
+The complete [Five Questions game](../Apps/Game/Five_Questions/Appeal/Games/Five_Questions/README.md)
 still proves basic single-player trivia. The new components broaden foundations
 for other genres, but their [readiness estimates](Game_Genre_Readiness.md) have not
 been automatically increased without further representative-game integration.

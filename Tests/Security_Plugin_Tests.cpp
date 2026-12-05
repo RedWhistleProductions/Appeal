@@ -1,8 +1,8 @@
 #define APPEAL_SECURITY_BRIDGE
-#include "../Resources/Modules/Appeal_Module_Security/src/Security_Plugin_API.h"
-#include "../Resources/Modules/Appeal_Module_Security/src/Data_Source.h"
-#include "../Resources/Modules/Appeal_Module_Security/src/Module_Data.h"
-#include "../Resources/Modules/Appeal_Module_Security/src/Named_List.h"
+#include "../Modules/Appeal_Module_Security/src/Security_Plugin_API.h"
+#include "../Modules/Appeal_Module_Security/src/Data_Source.h"
+#include "../Modules/Appeal_Module_Security/src/Module_Data.h"
+#include "../Modules/Appeal_Module_Security/src/Named_List.h"
 #include <filesystem>
 #include <fstream>
 #include <iostream>

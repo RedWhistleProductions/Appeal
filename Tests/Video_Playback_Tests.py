@@ -2,12 +2,12 @@
 from pathlib import Path
 import os,subprocess,tempfile,uuid
 root=Path(__file__).resolve().parent.parent
-script=root/'Resources/Appeal/Test'/('Video_Render_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Resources/Examples/Getting_Started/Appeal/Test'/('Video_Render_'+uuid.uuid4().hex+'.Appeal')
 try:
  with tempfile.TemporaryDirectory(prefix='Video_Render_',dir=root/'Tests') as temp:
     folder=Path(temp); meshes=folder/'Graphics/Meshes';meshes.mkdir(parents=True)
     (meshes/'Quad.obj').write_text('v -1 -1 0\nv 1 -1 0\nv 1 1 0\nv -1 1 0\nvt 0 1\nvt 1 1\nvt 1 0\nvt 0 0\nf 1/1 2/2 3/3\nf 1/1 3/3 4/4\n')
-    exe=folder/'Check.exe';deps=root/'Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/windows-x64'
+    exe=folder/'Check.exe';deps=root/'Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/windows-x64'
     objects=[str(p) for p in (root/'Obj/Windows').glob('*.o') if p.name!='main.o']
     subprocess.run(['g++','-std=c++17','-pthread','-ISource','-I'+str(deps/'include/SDL2'),'Tests/Video_Playback_Tests.cpp',*objects,'-L'+str(deps/'lib'),'-lSDL2','-lopengl32','-o',str(exe)],cwd=root,check=True)
     script.write_text('Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Audio Appeal_SDL2_Audio\nAdd_Dynamic_Module Video Appeal_FFmpeg_Video\n'+

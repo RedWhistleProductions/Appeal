@@ -8,7 +8,7 @@ import tempfile
 import uuid
 
 root = Path(__file__).resolve().parent.parent
-script = root / 'Resources/Appeal/Test' / ('Controller_DB_' + uuid.uuid4().hex + '.Appeal')
+script = root / 'Resources/Examples/Getting_Started/Appeal/Test' / ('Controller_DB_' + uuid.uuid4().hex + '.Appeal')
 
 def run(folder, body):
     prefix = f'''Run Setup/Config

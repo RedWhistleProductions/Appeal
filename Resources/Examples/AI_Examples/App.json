@@ -1,0 +1,7 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "AI_Examples",
+  "name": "AI Examples",
+  "type": "Other",
+  "entry": "Appeal/Main.Appeal"
+}

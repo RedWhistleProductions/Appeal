@@ -1,0 +1,10 @@
+Add_Dynamic_Module Files Appeal_Standard_Files
+Files Join Var Appeal_Data_Folder Examples/Files
+Set_Var_Global Example_Folder Files.Last_Path
+Files Create_Directory Var Example_Folder
+Files Set_Paths Var Example_Folder
+Files Write_All Hello.txt "Hello from the Files module."
+Files Read_All Hello.txt
+Print_Global Files.File.Last_Read_All
+Print Var Example_Folder
+Done

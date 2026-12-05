@@ -1,0 +1,8 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Graphics_Examples",
+  "name": "Graphics Examples",
+  "type": "Other",
+  "entry": "Appeal/Examples/Graphics/Character_Animation_Controls.Appeal",
+  "version": "0.1.0"
+}

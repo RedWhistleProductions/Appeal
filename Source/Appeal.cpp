@@ -1,15 +1,32 @@
 #include "Appeal.h"
+#include "App_Package.h"
+#include <filesystem>
+#include <algorithm>
+#include <cstdlib>
 #include <cmath>
 #include <iomanip>
 #include <limits>
 #include <locale>
 #include <sstream>
+#include <random>
+#include <chrono>
 
 
 static Appeal *Active_Appeal = nullptr;
 
 namespace
 {
+    int Random_Integer(const std::string &Text)
+    {
+        std::istringstream Input(Text);
+        Input.imbue(std::locale::classic());
+        int Value;
+        if(!(Input >> Value)) throw std::runtime_error("Random requires an int: " + Text);
+        Input >> std::ws;
+        if(!Input.eof()) throw std::runtime_error("Random requires an int: " + Text);
+        return Value;
+    }
+
     double Arithmetic_Number(const std::string &Text)
     {
         std::istringstream Input(Text);
@@ -92,8 +109,11 @@ namespace
 
         // Reusable scripts have an explicit resource-root namespace. Resolve
         // it independently of the process working directory, including suffixes.
-        if(Name.rfind("Libraries/", 0) == 0 || Name.rfind("Libraries\\", 0) == 0)
-            return Resource_Folder + "/" + Name + (Ends_With(Name, ".Appeal") ? "" : ".Appeal");
+        if(Name.rfind("Libraries/", 0) == 0 || Name.rfind("Libraries\\", 0) == 0) {
+            auto Local=Appeal_Folder+"/"+Name+(Ends_With(Name,".Appeal")?"":".Appeal");
+            if(File_Exists(Local))return Local;
+            return Resource_Folder+"/"+Name+(Ends_With(Name,".Appeal")?"":".Appeal");
+        }
 
         if(Ends_With(Name, ".Appeal"))
         {
@@ -126,12 +146,111 @@ static void Appeal_Analog_Function_Callback(std::string Function, int Value)
     }
 }
 
+Appeal::Appeal()
+{
+    Installation_Folder=Apps::Engine_Root().generic_string();
+#ifdef _WIN32
+    // Embedded hosts may live elsewhere; native dependencies belong to Appeal.
+    AddDllDirectory(std::filesystem::path(Installation_Folder).wstring().c_str());
+#endif
+    Modules_Folder=Installation_Folder+"/Modules";
+    if(!std::filesystem::is_directory(Modules_Folder))Modules_Folder=Installation_Folder+"/Modules";
+    Plugins_Folder=Installation_Folder+"/Plugins";
+    Extensions_Folder=Installation_Folder+"/Extensions";
+    if(!std::filesystem::is_directory(Extensions_Folder))Extensions_Folder=Installation_Folder+"/Extensions";
+    auto Default=Installation_Folder+"/Resources/Examples/Getting_Started";
+    Set_Resource_Folder(std::filesystem::is_directory(Default)?Default:Installation_Folder+"/Resources");
+}
 void Appeal::Set_Resource_Folder(std::string Folder)
 {
-    Resource_Folder = Folder;
-    Appeal_Folder = Resource_Folder + "/Appeal";
-    Modules_Folder = Resource_Folder + "/Modules";
-    Extensions_Folder = Resource_Folder + "/Extensions";
+    Resource_Folder=std::filesystem::absolute(Folder).lexically_normal().generic_string();
+    Appeal_Folder=Resource_Folder+"/Appeal";
+    Storage_Root=Resource_Folder;
+    Data_Manager.Variables["Appeal_Home"]=Installation_Folder;
+    Data_Manager.Variables["Appeal_Apps_Folder"]=Apps::Library().generic_string();
+    Data_Manager.Variables["Appeal_Data_Folder"]=Apps::User_Data().generic_string();
+    Data_Manager.Variables["Appeal_Examples_Folder"]=Installation_Folder+"/Resources/Examples";
+    Data_Manager.Variables["Project_Id"]="";
+    Data_Manager.Variables["Project_Folder"]=Project_Folder;
+    Data_Manager.Variables["App_Folder"]=App_Folder;
+    Data_Manager.Variables["App_Resources"]=Resource_Folder;
+    Data_Manager.Variables["App_Storage_Root"]=Storage_Root;
+#ifdef _WIN32
+    _putenv_s("APPEAL_RESOURCE_FOLDER",Resource_Folder.c_str());
+#else
+    setenv("APPEAL_RESOURCE_FOLDER",Resource_Folder.c_str(),1);
+#endif
+}
+std::string Appeal::Open_App(std::string Folder,std::string Project)
+{
+    auto m=Apps::Open(Folder);App_Folder=m.root.generic_string();
+    Set_Resource_Folder(App_Folder);
+    if(m.packaged||Apps::Installed(m.root)){
+        Storage_Root=(Apps::User_Data()/"AppData"/m.id).generic_string();
+        auto target=std::filesystem::path(Storage_Root)/"Storage";
+        std::filesystem::create_directories(target);
+        if(std::filesystem::is_directory(m.root/"Storage"))for(auto &f:std::filesystem::directory_iterator(m.root/"Storage"))
+            if(f.is_regular_file()&&!std::filesystem::exists(target/f.path().filename()))std::filesystem::copy_file(f.path(),target/f.path().filename());
+    }
+    if(!Project.empty()){
+        auto root=std::filesystem::canonical(Project);
+        auto data=Apps::Read_JSON(root/"App.json");
+        if(data["schema"]!="appeal.app.v1"||data["id"].empty()||(data["type"]!="Game"&&data["type"]!="Utility"&&data["type"]!="Other"))throw std::runtime_error("Invalid project manifest");
+        Resource_Folder=root.generic_string();Storage_Root=Resource_Folder;Project_Folder=Resource_Folder;
+        Data_Manager.Variables["Project_Id"]=data["id"];
+    }
+    Appeal_Folder=App_Folder+"/Appeal";
+    Data_Manager.Variables["App_Folder"]=App_Folder;
+    Data_Manager.Variables["App_Id"]=m.id;
+    Data_Manager.Variables["App_Resources"]=Resource_Folder;
+    Data_Manager.Variables["App_Storage_Root"]=Storage_Root;
+    Data_Manager.Variables["Project_Folder"]=Project_Folder;
+#ifdef _WIN32
+    _putenv_s("APPEAL_RESOURCE_FOLDER",Resource_Folder.c_str());
+#else
+    setenv("APPEAL_RESOURCE_FOLDER",Resource_Folder.c_str(),1);
+#endif
+    return Apps::Contained(m.root,m.entry).generic_string();
+}
+void Appeal::Configure_Module_Paths(const std::string &Name)
+{
+    if(!Dynamic_Modules.Find(Name)||!Dynamic_Modules.Current->Value.Interpreter)return;
+    Appeal_Function args;args.Add_Command("Set_Paths");
+    args.Add_Command(Name=="Storage"?Storage_Root:Name=="Package"?Apps::User_Data().generic_string():Resource_Folder);
+    Dynamic_Modules.Current->Value.Interpreter(&args);
+}
+std::string Appeal::Resolve_Script(const std::string &Name)
+{
+    if(!App_Folder.empty()&&!std::filesystem::path(Name).is_absolute()){
+        auto named=Name;
+        if(!Ends_With(named,".Appeal")&&!Ends_With(named,".AppealC"))named+=".Appeal";
+        auto script=std::filesystem::path(Appeal_Folder)/named;
+        if(std::filesystem::is_regular_file(script))return script.generic_string();
+        auto relative=std::filesystem::path(App_Folder)/named;
+        if(std::filesystem::is_regular_file(relative))return relative.generic_string();
+        return script.generic_string();
+    }
+    auto found=Script_File_Name(Resource_Folder,Appeal_Folder,Name);
+    if(File_Exists(found))return found;
+    // Compatibility for development tests and old command-line script names.
+    // App launches use their own root and never borrow another app's assets.
+    if(App_Folder.empty()){
+        std::string normalized=Name;std::replace(normalized.begin(),normalized.end(),'\\','/');
+        if(!Ends_With(normalized,".Appeal"))normalized+=".Appeal";
+        auto legacy=std::filesystem::path(Installation_Folder)/"Resources/Appeal"/normalized;
+        if(std::filesystem::is_regular_file(legacy))return legacy.generic_string();
+        for(const auto &category:{"Game","Utility","Other"}){
+            auto folder=std::filesystem::path(Installation_Folder)/"Apps"/category;
+            if(std::filesystem::is_directory(folder))for(auto &app:std::filesystem::directory_iterator(folder)){
+                auto candidate=app.path()/"Appeal"/normalized;if(std::filesystem::is_regular_file(candidate))return candidate.generic_string();
+            }
+        }
+        auto examples=std::filesystem::path(Installation_Folder)/"Resources/Examples";
+        if(std::filesystem::is_directory(examples))for(auto &item:std::filesystem::directory_iterator(examples)){
+            auto candidate=item.path()/"Appeal"/normalized;if(std::filesystem::is_regular_file(candidate))return candidate.generic_string();
+        }
+    }
+    return found;
 }
 
 void Appeal::Add_Module(std::string Name, void (*Interpreter)(Data_Source *Data))
@@ -160,12 +279,21 @@ void Appeal::Add_Dynamic_Module(std::string Name, std::string Plugin_Name)
 
     // Load the Plugin
     #ifdef __linux__
-        Plugin_Path = Modules_Folder + "/" + Appeal_Prefix + Name + "/" + Plugin_Name + "/" + Plugin_Name + ".so";
+        Plugin_Path = Plugins_Folder+"/"+Name+"/"+Plugin_Name+"/"+Plugin_Name+".so";
+        if(!File_Exists(Plugin_Path))Plugin_Path=Modules_Folder+"/"+Appeal_Prefix+Name+"/"+Plugin_Name+"/"+Plugin_Name+".so";
     #endif
     #ifdef __MINGW32__
-        Plugin_Path = Modules_Folder + "/" + Appeal_Prefix + Name + "/" + Plugin_Name + "/" + Plugin_Name + ".dll";
+        Plugin_Path = Plugins_Folder+"/"+Name+"/"+Plugin_Name+"/"+Plugin_Name+".dll";
+        if(!File_Exists(Plugin_Path))Plugin_Path=Modules_Folder+"/"+Appeal_Prefix+Name+"/"+Plugin_Name+"/"+Plugin_Name+".dll";
     #endif
 
+    if(Name=="Package"){
+#ifdef _WIN32
+        _putenv_s("APPEAL_RESOURCE_FOLDER",Apps::User_Data().generic_string().c_str());
+#else
+        setenv("APPEAL_RESOURCE_FOLDER",Apps::User_Data().generic_string().c_str(),1);
+#endif
+    }
     if(Dynamic_Modules.Current->Value.Init_Globals != nullptr)
     {
         Dynamic_Modules.Current->Value.Init_Globals(Plugin_Path, &Globals);
@@ -175,11 +303,19 @@ void Appeal::Add_Dynamic_Module(std::string Name, std::string Plugin_Name)
         Dynamic_Modules.Current->Value.Init(Plugin_Path);
     }
 
+    if(Name=="Package"){
+#ifdef _WIN32
+        _putenv_s("APPEAL_RESOURCE_FOLDER",Resource_Folder.c_str());
+#else
+        setenv("APPEAL_RESOURCE_FOLDER",Resource_Folder.c_str(),1);
+#endif
+    }
     if(Dynamic_Modules.Current->Value.Set_Function_Runner != nullptr)
     {
         Active_Appeal = this;
         Dynamic_Modules.Current->Value.Set_Function_Runner(Appeal_Function_Callback, Appeal_Analog_Function_Callback);
     }
+    if(Plugin_Name!="Test")Configure_Module_Paths(Name);
 }
 
 void Appeal::Add_Extension(std::string Name)
@@ -237,7 +373,7 @@ void Appeal::Add_Extension(std::string Name)
 
 bool Appeal::Add_Script(std::string Name)
 {
-    std::string File_Name = Script_File_Name(Resource_Folder, Appeal_Folder, Name);
+    std::string File_Name = Resolve_Script(Name);
     // First Check if the Script is already loaded
     if(Appeal_Scripts.Find(Name))
     {
@@ -259,6 +395,7 @@ bool Appeal::Add_Script(std::string Name)
     else
     {
         std::cout << "Error: " << File_Name << " is missing." << std::endl;
+        Failed=true;
         return false;
     }
 }
@@ -278,6 +415,15 @@ void Appeal::Run(std::string Script)
     }
 }
 
+std::vector<std::string> Appeal::Preprocess_Expression(const std::vector<std::string> &Script)
+{
+    Return_Value_Data_Source Results;
+    Execute_Expression(Script, Results);
+    std::vector<std::string> Values;
+    while(!Results.Values.empty()) Values.push_back(Results.Get_Data());
+    return Values;
+}
+
 void Appeal::Run()
 {
     // Only the outer entry point reports an error. Inner contexts unwind first,
@@ -290,6 +436,7 @@ void Appeal::Run()
     {
         if(Preprocessor != nullptr) throw;
         Done = true;
+        Failed = true;
         std::cerr << "Appeal error: " << Error.what() << std::endl;
     }
 }
@@ -382,6 +529,45 @@ void Appeal::Run_Commands()
                 if(Debug_Mode) std::cout << "Done Running: " << Running_Source << std::endl;
                 return;
             }
+            else if(Command=="Launch_App"||Command=="Edit_Project")
+            {
+                std::string Path;*Preprocessor>>Path;
+                try {auto exe=std::filesystem::path(Installation_Folder)/Apps::Executable().filename();
+                    if(!std::filesystem::exists(exe))exe=std::filesystem::path(Installation_Folder)/"Appeal.exe";
+                    std::vector<std::string> arguments;
+                    if(Command=="Edit_Project"){
+                        auto project=std::filesystem::absolute(Path);if(project.filename()=="App.json")project=project.parent_path();
+                        auto manifest=Apps::Read_JSON(project/"App.json");if(manifest["schema"]!="appeal.app.v1")throw std::runtime_error("Choose a game project App.json");
+                        auto editor=std::filesystem::path(Installation_Folder)/"Apps/Utility/Game_Editor";
+                        if(!std::filesystem::is_regular_file(editor/"App.json"))editor=Apps::Library()/"Utility/Game_Editor";
+                        if(!std::filesystem::is_regular_file(editor/"App.json")&&Data_Manager.Variables["App_Id"]=="Game_Editor")editor=App_Folder;
+                        if(!std::filesystem::is_regular_file(editor/"App.json"))throw std::runtime_error("Install Game Editor before editing a project");
+                        arguments={exe.generic_string(),editor.generic_string(),"--project",project.generic_string()};
+                    }else if(Apps::Open_Document(Path)){
+                        Data_Manager.Variables["App_Last_Error"]="";Preprocessor->Return_Value("1");continue;
+                    }else{
+                        if(std::filesystem::path(Path).extension()==".Appeal"||std::filesystem::path(Path).extension()==".AppealC"){
+                            if(!std::filesystem::is_regular_file(Path))throw std::runtime_error("Script not found");
+                        }else Apps::Open(Path);
+                        arguments={exe.generic_string(),Path};
+                    }
+                    int code=Apps::Start(arguments);
+                    Preprocessor->Return_Value(code==0?"1":"0");
+                    Data_Manager.Variables["App_Last_Error"]=code==0?"":"Application exited with an error";
+                }catch(const std::exception &e){Data_Manager.Variables["App_Last_Error"]=e.what();Preprocessor->Return_Value("0");}
+            }
+            else if(Command=="Create_Project")
+            {
+                std::string Name,Type;*Preprocessor>>Name;*Preprocessor>>Type;
+                try {auto created=Apps::Create_Project(Name,Type);Data_Manager.Variables["Project_Created_Path"]=created.generic_string();Data_Manager.Variables["Project_Last_Error"]="";Preprocessor->Return_Value("1");}
+                catch(const std::exception &e){Data_Manager.Variables["Project_Last_Error"]=e.what();Preprocessor->Return_Value("0");}
+            }
+            else if(Command=="Install_Package")
+            {
+                std::string Path;*Preprocessor>>Path;
+                try {auto installed=Apps::Install(Path);Data_Manager.Variables["Package_Installed_Path"]=installed.generic_string();Data_Manager.Variables["Package_Last_Error"]="";Preprocessor->Return_Value("1");}
+                catch(const std::exception &e){Data_Manager.Variables["Package_Last_Error"]=e.what();Preprocessor->Return_Value("0");}
+            }
             else if(Command == "Debug")
             {
                 std::string Value;
@@ -419,6 +605,19 @@ void Appeal::Run_Commands()
                 *Preprocessor >> Value;
                 Preprocessor->Return_Value(Value);
             }
+            else if(Command == "Random")
+            {
+                std::string Left, Right;
+                *Preprocessor >> Left;
+                *Preprocessor >> Right;
+                const int A = Random_Integer(Left), B = Random_Integer(Right);
+                // Seed once, not on each draw, so rapid calls advance the sequence.
+                static thread_local std::mt19937_64 Generator(
+                    static_cast<std::mt19937_64::result_type>(
+                        std::chrono::high_resolution_clock::now().time_since_epoch().count()));
+                std::uniform_int_distribution<int> Distribution(std::min(A, B), std::max(A, B));
+                Preprocessor->Return_Value(std::to_string(Distribution(Generator)));
+            }
             else if(Command == "Add" || Command == "Subtract" ||
                     Command == "Multiply" || Command == "Divide")
             {
@@ -452,6 +651,14 @@ void Appeal::Run_Commands()
             {
                 Run_Events();
             }
+            else if(Command == "Compiled_Run")
+            {
+                std::string Open;
+                *Preprocessor >> Open;
+                if(Open != "{") throw std::runtime_error("Compiled_Run requires a block");
+                Appeal_Function Block = Capture_Block();
+                Run_Definition(Block, "Compiled_Script");
+            }
             else if( Command == "Run" )
             {
                 std::string Name;
@@ -483,15 +690,14 @@ void Appeal::Run_Commands()
                 if(Appeal_Functions.Find(Function_Name))
                     Appeal_Functions.Current->Value = Appeal_Function();
                 else Appeal_Functions.Add_Node(Function_Name);
-                while( Command != "End_Function" and Command != "Done")
+                int Definition_Depth = 1;
+                while(Definition_Depth > 0)
                 {
                     Command = Preprocessor->Get_Raw_Data();
-                    if(Data_Manager.Current_Source()->End_Of_Source() || Command == "Done")
+                    if(Data_Manager.Current_Source()->End_Of_Source())
                         throw std::runtime_error("Missing End_Function before end of source");
-                    if( Command == "End_Function" or Command == "Done")
-                    {
-                        break;
-                    }
+                    if(Command == "Define_Function") ++Definition_Depth;
+                    if(Command == "End_Function" && --Definition_Depth == 0) break;
                     Appeal_Functions.Current->Value.Add_Command(Command);
                 }
             }
@@ -815,7 +1021,7 @@ Appeal_Function Appeal::Capture_Block()
     while(Brace_Depth > 0)
     {
         Command = Preprocessor->Get_Raw_Data();
-        if(Command == "Done" || Data_Manager.Current_Source()->End_Of_Source())
+        if(Data_Manager.Current_Source()->End_Of_Source())
             throw std::runtime_error("Missing } before end of source");
 
         if(Command == "{")

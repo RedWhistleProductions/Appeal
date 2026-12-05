@@ -7,7 +7,7 @@ import tempfile
 import uuid
 
 root = Path(__file__).resolve().parent.parent
-script = root / 'Resources/Appeal/Utilities/Game_Editor/Level_Editor/Tile_Editor' / ('Test_' + uuid.uuid4().hex + '.Appeal')
+script = root / 'Apps/Utility/Game_Editor/Appeal/Utilities/Game_Editor/Level_Editor_2D/Tile_Editor' / ('Test_' + uuid.uuid4().hex + '.Appeal')
 
 def run(folder, body):
     script.write_text(
@@ -16,9 +16,9 @@ def run(folder, body):
         'Add_Dynamic_Module Storage Appeal_SQLite_Storage\n'
         'Add_Dynamic_Module World Appeal_Standard_World\n'
         f'Storage Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\n'
-        'Run "Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog"\n'
-        'Run "Utilities/Game_Editor/Level_Editor/Tile_Editor/Editor"\n' + body + '\nDone\n')
-    result = subprocess.run([str(root / 'Appeal.exe'), 'Utilities/Game_Editor/Level_Editor/Tile_Editor/' + script.stem],
+        'Run "Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog"\n'
+        'Run "Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Editor"\n' + body + '\nDone\n')
+    result = subprocess.run([str(root / 'Appeal.exe'), 'Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/' + script.stem],
                             cwd=root, capture_output=True, text=True, timeout=30)
     assert result.returncode == 0, result
     assert not result.stderr, result.stderr
@@ -186,7 +186,7 @@ Print Var TE_Layer_Count
                 assert db.execute('SELECT count(*) FROM Sprites WHERE File=?', ('Examples/Terrain/'+sheet,)).fetchone()[0] == count
             assert db.execute('SELECT Items FROM Editor_Catalog').fetchone()[0] == '|'.join(names)
             for file, in db.execute('SELECT DISTINCT File FROM Sprites'):
-                assert (root / 'Resources/Graphics/Sprites' / file).is_file(), file
+                assert (root / 'Resources/Examples/Getting_Started/Graphics/Sprites' / file).is_file(), file
             # Simulate a map saved by the original single-layer editor.
             db.execute("DELETE FROM Editor_Level_Layers WHERE Level_Name=?", ("Map's One",))
             db.execute("UPDATE Sprites SET Frame=5 WHERE Name='red_100'")

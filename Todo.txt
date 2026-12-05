@@ -1,5 +1,4 @@
-SQLite character and level loading
-map editors
+script editor
 Object Collision
 create characters
 create FSM AI for npcs and bad guys

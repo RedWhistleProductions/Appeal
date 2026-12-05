@@ -1,0 +1,8 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "World_Examples",
+  "name": "World Examples",
+  "type": "Other",
+  "entry": "Appeal/Examples/World/Bind_Sprite_Garden.Appeal",
+  "version": "0.1.0"
+}

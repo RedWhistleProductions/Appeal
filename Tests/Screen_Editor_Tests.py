@@ -3,12 +3,12 @@ from pathlib import Path
 import subprocess,tempfile,uuid,os,struct,wave
 root=Path(__file__).resolve().parent.parent
 base='Utilities/Game_Editor/Screen_Editor'
-script=root/'Resources/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
 def run(folder,body,host=False):
     setup='Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Storage Appeal_SQLite_Storage\nAdd_Dynamic_Module Files Appeal_Standard_Files\n'
     if host:setup+='Add_Dynamic_Module World Appeal_Standard_World\n'
     setup+=f'Storage Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\n'
-    if host:setup+='Run Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog\nRun Utilities/Game_Editor/Level_Editor/Tile_Editor/Editor\nRun Utilities/Game_Editor/Level_Editor/Editor\nRun Utilities/Game_Editor/Editor\n'
+    if host:setup+='Run Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog\nRun Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Editor\nRun Utilities/Game_Editor/Level_Editor_2D/Editor\nRun Utilities/Game_Editor/Editor\n'
     else:setup+='Storage Open Tile_Editor\n'
     script.write_text(setup+f'Run {base}/Editor\n'+body+'\nCall SS_Stop\nStorage Close Tile_Editor\nGraphics Close_All\nDone\n')
     result=subprocess.run([str(root/'Appeal.exe'),base+'/'+script.stem],cwd=root,env=dict(os.environ,SDL_AUDIODRIVER='dummy'),capture_output=True,text=True,timeout=30)
@@ -124,18 +124,18 @@ Set_Var SS_Discard 1
 Call GE_Open
 Print Var SS_Game
 """,True)
-    assert out==[splash.as_posix(),'1','Fade','0','4','First','Second'],out
+    assert out==['Splash.bmp','1','Fade','0','4','First','Second'],out
     for entry,counter in [('Screen_Editor','SS'),('', 'TE')]:
-        source=root/'Resources/Appeal/Utilities/Game_Editor'/entry/'Main.Appeal'
+        source=root/'Apps/Utility/Game_Editor/Appeal/Utilities/Game_Editor'/entry/'Main.Appeal'
         bounded=source.read_text()
-        needle='Storage Open Tile_Editor' if entry else 'Run "Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog"'
+        needle='Storage Open Tile_Editor' if entry else 'Run "Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog"'
         bounded=bounded.replace(needle,f'Storage Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\n'+needle)
         loop=f'Loop While Var {counter}_Running == 1' if entry else 'Loop While Var TE_Open == 1'
         bounded=bounded.replace(loop,'Set_Var SS_Tick 0\nLoop While Var SS_Tick < 2').replace('    Graphics Update','    Graphics Update\n    Set_Var SS_Tick (Add Var SS_Tick 1)')
         script.write_text(bounded)
         result=subprocess.run([str(root/'Appeal.exe'),base+'/'+script.stem],cwd=root,capture_output=True,text=True,timeout=30)
         assert result.returncode==0 and not result.stderr,(result.stdout,result.stderr)
-    deps=root/'Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/windows-x64'
+    deps=root/'Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/windows-x64'
     exe=folder/'Render.exe'
     subprocess.run(['g++','-std=c++17','-I'+str(deps/'include/SDL2'),'Tests/Screen_Editor_Render_Tests.cpp','-L'+str(deps/'lib'),'-lSDL2','-lopengl32','-o',str(exe)],cwd=root,check=True)
     env=dict(os.environ,PATH=str(root)+os.pathsep+os.environ.get('PATH',''),SDL_AUDIODRIVER='dummy')

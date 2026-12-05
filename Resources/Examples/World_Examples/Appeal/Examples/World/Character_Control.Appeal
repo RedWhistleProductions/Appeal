@@ -1,0 +1,44 @@
+// Headless example: reusable actors, game roles and a persistent user.
+Add_Dynamic_Module World Appeal_Standard_World
+World Create Party_Demo
+World Set_User_Path Resources/Users
+World Create_User Demo_User "Demo user"
+World Set_User_Setting Demo_User Controls.Jump Space
+World Save_User Demo_User
+
+World Create_Actor Explorer
+World Set_Actor_Mechanics Explorer Walk 1
+World Set_Actor_Mechanics Explorer Fly 0
+World Set_Actor_Sprite Explorer Idle Graphics/Sprites/Explorer.png
+World Create_Actor Guide
+World Set_Actor_Model Guide Graphics/Models/Guide.glb
+World Set_Position Explorer 10 20 0
+World Set_Position Guide 30 20 0
+
+World Create_Character Lead Explorer
+World Create_Character Companion Guide
+World Set_Character_Stat Lead Health 100
+World Set_Character_Stat Companion Health 80
+World Add_AI_Transition Lead Idle Party_Moved Follow
+
+World Create_Player Player_1 Demo_User
+World Possess_Character Player_1 Lead
+// Explorer stays in the scene. Lead returns to its FSM with its stats intact.
+World Possess_Character Player_1 Companion
+Print (World Send_AI_Event Lead Party_Moved)
+Print (World Get_AI_State Lead)
+
+// Direct live actors using normal World/Graphics commands during a cutscene.
+World Begin_Cutscene Companion Opening
+World Move Guide 5 0 0
+Print (World Get_Character_Control Companion)
+World End_Cutscene Companion
+Print (World Get_Character_Control Companion)
+
+// The same user can occupy another slot and retain their preferences.
+World Possess_Character Player_1 ""
+World Delete_Player Player_1
+World Create_Player Player_2 Demo_User
+World Possess_Character Player_2 Companion
+Print (World Get_User_Setting (World Get_Player_User Player_2) Controls.Jump)
+Return

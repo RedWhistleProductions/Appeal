@@ -1,0 +1,8 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Video_Examples",
+  "name": "Video Examples",
+  "type": "Other",
+  "entry": "Appeal/Examples/Video/Play_Video.Appeal",
+  "version": "0.1.0"
+}

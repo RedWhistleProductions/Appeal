@@ -13,8 +13,8 @@ template<class T> T Function(HMODULE Library, const char *Name)
 }
 int main()
 {
-    auto Input = LoadLibraryA("Resources/Modules/Appeal_Module_Input/Appeal_SDL2_Input/Appeal_SDL2_Input.dll");
-    auto Graphics = LoadLibraryA("Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");
+    auto Input = LoadLibraryA("Plugins/Input/Appeal_SDL2_Input/Appeal_SDL2_Input.dll");
+    auto Graphics = LoadLibraryA("Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");
     CHECK(Input && Graphics);
     Function<void(*)()>(Input, "Constructor")();
     auto Focus = Function<bool(*)(std::string)>(Input, "Set_Focus");

@@ -34,8 +34,8 @@ try {
 }
 
 if ($CheckRendering) {
-    $InputDeps = Join-Path $Root 'Resources/Modules/Appeal_Module_Input/Appeal_SDL2_Input/.deps/windows-x64'
-    $ImGui = Join-Path $Root 'Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/imgui'
+    $InputDeps = Join-Path $Root 'Plugins/Input/Appeal_SDL2_Input/.deps/windows-x64'
+    $ImGui = Join-Path $Root 'Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/imgui'
     $RenderTest = Join-Path $Root 'Obj/SDL2_Focus_Render_Tests.exe'
     Push-Location $Root
     try {

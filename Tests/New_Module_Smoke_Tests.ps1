@@ -9,7 +9,7 @@ foreach ($name in $names) {
         $expected.Add('Debug')
         $expected.Add('Set_Paths')
     }
-    foreach ($line in Get-Content "$root/Resources/Appeal/Test/$name.Appeal") {
+    foreach ($line in Get-Content "$root/Resources/Examples/Getting_Started/Appeal/Test/$name.Appeal") {
         if ($line -match ('^' + $name + ' (\w+)')) {
             $function = $Matches[1]
             if ($name -in 'AI', 'Mechanics', 'Physics') {
@@ -23,7 +23,7 @@ foreach ($name in $names) {
             $called.Add($function)
         }
     }
-    $source = Get-Content "$root/Resources/Modules/Appeal_Module_$name/Test/src/main.cpp" -Raw
+    $source = Get-Content "$root/Modules/Appeal_Module_$name/Test/src/main.cpp" -Raw
     foreach ($function in [regex]::Matches($source, 'extern "C" \S+ (\w+)\(')) {
         if (-not $called.Contains($function.Groups[1].Value)) {
             throw "Missing smoke call for $name $($function.Groups[1].Value)"

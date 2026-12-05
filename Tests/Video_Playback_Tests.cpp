@@ -2,7 +2,7 @@
 #define APPEAL_VIDEO_BRIDGE
 #include <SDL.h>
 #include "Appeal.h"
-#include "../Resources/Modules/Appeal_Module_Video/src/Video_Plugin_API.h"
+#include "../Modules/Appeal_Module_Video/src/Video_Plugin_API.h"
 #include <windows.h>
 #include <GL/gl.h>
 #include <cmath>

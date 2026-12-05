@@ -1,0 +1,4 @@
+Set_Var Name "Appeal developer"
+Print Var Name
+Print (Add 20 22)
+Done

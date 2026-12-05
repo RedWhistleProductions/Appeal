@@ -24,3 +24,17 @@ Resources/Extensions/*
 
 # Python integration-test bytecode.
 /Tests/__pycache__/
+
+# Independent installable component and app repositories.
+/Modules/*
+/Plugins/*
+/Extensions/*
+/Apps/*/*
+!/Modules/.gitkeep
+!/Plugins/.gitkeep
+!/Extensions/.gitkeep
+/Tests/Resource_Migration_Moves.json
+
+# Generated Python bytecode.
+__pycache__/
+*.py[cod]

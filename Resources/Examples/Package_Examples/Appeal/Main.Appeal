@@ -1,0 +1,22 @@
+Add_Dynamic_Module Files Appeal_Standard_Files
+Files Join Var Appeal_Data_Folder Examples/Package
+Set_Var_Global Example_Folder Files.Last_Path
+Files Create_Directory Var Example_Folder
+Files Set_Paths Var Example_Folder
+Files Create_Directory source
+Files Write_All source/Hello.txt "Hello from a directory package."
+Add_Dynamic_Module Package Appeal_Standard_Package
+Package Set_Paths Var Example_Folder
+Files Join Var Example_Folder source
+Set_Var_Global Example_Source Files.Last_Path
+Files Join Var Example_Folder output
+Set_Var_Global Example_Output Files.Last_Path
+Package Create Example Var Example_Source Var Example_Output
+Files Join Var Example_Output Example.apkg
+Set_Var_Global Example_Archive Files.Last_Path
+Files Join Var Example_Folder extracted
+Set_Var_Global Example_Extracted Files.Last_Path
+Package Extract Var Example_Archive Var Example_Extracted
+Print "Directory package created and extracted in:"
+Print Var Example_Folder
+Done

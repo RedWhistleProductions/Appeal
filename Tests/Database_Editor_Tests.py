@@ -4,7 +4,7 @@ import sqlite3,subprocess,tempfile,uuid
 from contextlib import closing
 root=Path(__file__).resolve().parent.parent
 base='Utilities/Game_Editor/Database_Editor'
-script=root/'Resources/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
 def run(folder,body):
     script.write_text('Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Files Appeal_Standard_Files\nAdd_Dynamic_Module Storage Appeal_SQLite_Storage\n'+
         f'Files Set_Paths "{folder.as_posix()}"\nStorage Set_Paths "{folder.as_posix()}"\nRun {base}/Editor\nSet_Var DE_Folder "{folder.as_posix()}"\nCall DE_Refresh_Databases\nSet_Var DE_Next_Database "{(folder/"Sample.appealdb").as_posix()}"\nCall DE_Open_Database\n'+body+'\nDone\n')
@@ -119,7 +119,7 @@ Set_Var DE_Discard 1
     # Load the real Game Editor cores and render both the database and game panels.
     script.write_text('Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Files Appeal_Standard_Files\nAdd_Dynamic_Module Storage Appeal_SQLite_Storage\nAdd_Dynamic_Module World Appeal_Standard_World\n'+
         f'Files Set_Paths "{folder.as_posix()}"\nStorage Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\n'+
-        'Run Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog\nRun Utilities/Game_Editor/Level_Editor/Tile_Editor/Editor\nRun Utilities/Game_Editor/Level_Editor/Editor\nRun Utilities/Game_Editor/Editor\n'+
+        'Run Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog\nRun Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Editor\nRun Utilities/Game_Editor/Level_Editor_2D/Editor\nRun Utilities/Game_Editor/Editor\n'+
         f'Run {base}/Editor\nSet_Var DE_Return_DB Tile_Editor\nStorage Use Tile_Editor\n'+
         'Graphics Add_Window Main "Database Editor integration" 1100 800\nGraphics Set_GUI_Docking True\nGraphics Set_GUI_Editor_Mode True\nGraphics Set_GUI_Visible True\nCall TE_New\nSet_Var TE_Dirty 0\nCall LE_New\nSet_Var LE_Dirty 0\nSet_Var GE_New_Name DB_Test_Game\nCall GE_Create\nCall GE_Show_Database\n'+
         f'Set_Var DE_Next_Database "{(folder/"Sample.appealdb").as_posix()}"\nCall DE_Open_Database\nCall DE_Begin\nSet_Var Callback_Value (Storage Get_Field DE_Tables Name Items Number)\nCall DE_End\nCall DE_Table_Changed\nSet_Var Callback_Value 0\nCall DE_Record_Changed\nCall LE_Workspace\nGraphics Render\nGraphics Update\n'+
@@ -129,7 +129,7 @@ Set_Var DE_Discard 1
     assert gui.stdout.strip().splitlines()==['Record saved. Select a record to read its stored values.','DB_Test_Game','Database','Level','Database'],gui.stdout
     with closing(sqlite3.connect(folder/'Sample.appealdb')) as db:
         assert db.execute('SELECT Name FROM Items').fetchone()==('GUI_Updated',)
-    standalone=(root/'Resources/Appeal'/base/'Main.Appeal').read_text()
+    standalone=(root/'Apps/Utility/Game_Editor/Appeal'/base/'Main.Appeal').read_text()
     standalone=standalone.replace('Run Utilities/Game_Editor/Database_Editor/Editor',f'Files Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\nRun Utilities/Game_Editor/Database_Editor/Editor')
     standalone=standalone.replace('Loop While Var DE_Running == 1','Set_Var DE_Tick 0\nLoop While Var DE_Tick < 2').replace('    Graphics Update','    Graphics Update\n    Set_Var DE_Tick (Add Var DE_Tick 1)')
     script.write_text(standalone)

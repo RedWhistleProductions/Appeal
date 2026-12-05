@@ -3,7 +3,7 @@ from pathlib import Path
 from contextlib import closing
 import os,sqlite3,subprocess,tempfile,uuid
 root=Path(__file__).resolve().parent.parent
-script=root/'Resources/Appeal/Test'/('Level_DB_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Resources/Examples/Getting_Started/Appeal/Test'/('Level_DB_'+uuid.uuid4().hex+'.Appeal')
 def run(folder,body,error=None):
     script.write_text('Add_Dynamic_Module Storage Appeal_SQLite_Storage\nAdd_Dynamic_Module World Appeal_Standard_World\n'
                       +f'Storage Set_Paths "{folder.as_posix()}"\n'+body+'\nDone\n')

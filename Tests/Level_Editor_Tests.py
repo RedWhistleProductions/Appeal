@@ -2,8 +2,8 @@
 from pathlib import Path
 import subprocess,tempfile,uuid
 root=Path(__file__).resolve().parent.parent
-base='Utilities/Game_Editor/Level_Editor'
-script=root/'Resources/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
+base='Utilities/Game_Editor/Level_Editor_2D'
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
 def run(folder,body):
     script.write_text('Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Files Appeal_Standard_Files\nAdd_Dynamic_Module Storage Appeal_SQLite_Storage\nAdd_Dynamic_Module World Appeal_Standard_World\n'+
         f'Storage Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\n'+

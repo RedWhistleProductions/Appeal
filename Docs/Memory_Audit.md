@@ -1,6 +1,6 @@
 # Memory and lifecycle audit - November 2, 2026
 
-This audit covered first-party C++ in `Source`, `Resources/Modules`, and the legacy
+This audit covered first-party C++ in `Source`, `Modules`, and the legacy
 root `Appeal_Module_Files` project: 154 source/header files in that inventory,
 11 active modules, 14 installed functional plugins, and their 11 Test plugins.
 Ownership and lifetime hotspots were reviewed across that inventory. Third-party

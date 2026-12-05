@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,tempfile,os
 root=Path(__file__).resolve().parent.parent
-base=root/'Resources/Modules/Appeal_Module_Graphics'
+base=root/'Plugins/Graphics'
 deps=base/'Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/windows-x64'
 with tempfile.TemporaryDirectory(prefix='IDE_Font_',dir=root/'Tests') as temp:
     folder=Path(temp);exe=folder/'Check.exe'

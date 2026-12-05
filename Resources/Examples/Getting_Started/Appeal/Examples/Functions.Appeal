@@ -1,0 +1,5 @@
+Define_Function Greeting
+    Print "Functions let you reuse Appeal commands."
+End_Function
+Call Greeting
+Done

@@ -3,11 +3,11 @@ from pathlib import Path
 import subprocess,tempfile,uuid
 root=Path(__file__).resolve().parent.parent
 base='Utilities/Game_Editor'
-script=root/'Resources/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
 def run(folder,body):
     script.write_text('Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Files Appeal_Standard_Files\nAdd_Dynamic_Module Storage Appeal_SQLite_Storage\nAdd_Dynamic_Module World Appeal_Standard_World\n'+
         f'Storage Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\n'+
-        f'Run {base}/Level_Editor/Tile_Editor/Catalog\nRun {base}/Level_Editor/Tile_Editor/Editor\nRun {base}/Level_Editor/Editor\nRun {base}/Editor\n'+body+'\nDone\n')
+        f'Run {base}/Level_Editor_2D/Tile_Editor/Catalog\nRun {base}/Level_Editor_2D/Tile_Editor/Editor\nRun {base}/Level_Editor_2D/Editor\nRun {base}/Editor\n'+body+'\nDone\n')
     p=subprocess.run([str(root/'Appeal.exe'),base+'/'+script.stem],cwd=root,capture_output=True,text=True,timeout=30)
     assert p.returncode==0 and not p.stderr,(p.stdout,p.stderr)
     return p.stdout.strip().splitlines()

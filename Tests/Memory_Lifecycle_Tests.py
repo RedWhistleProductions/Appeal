@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import uuid
 root=Path(__file__).resolve().parent.parent
-script=root/'Resources/Appeal/Test'/('Memory_Lifecycle_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Resources/Examples/Getting_Started/Appeal/Test'/('Memory_Lifecycle_'+uuid.uuid4().hex+'.Appeal')
 def run(body, expected):
     script.write_text(body)
     result=subprocess.run([str(root/'Appeal.exe'),'Test/'+script.stem],cwd=root,
@@ -46,7 +46,7 @@ try:
                 assert proc.returncode==0 and not err and 'NETWORK_LIFECYCLE_PASSED' in out,(out,err,proc.returncode)
             finally:
                 if proc.poll() is None: proc.kill(); proc.wait()
-        scene=(root/'Resources/Appeal/Examples/World/Sprite_Garden.Appeal').read_text()
+        scene=(root/'Resources/Examples/World_Examples/Appeal/Examples/World/Sprite_Garden.Appeal').read_text()
         scene=scene.replace('Run Setup/Config','Run Setup/Config\n'+prefix)
         scene=scene.replace('Loop While Var Scene_Open == 1','Set_Var Audit_Frames 0\nLoop While Var Audit_Frames < 8')
         scene=scene.replace('    Input Update Default','''    Set_Var Audit_Frames (Add Var Audit_Frames 1)

@@ -3,8 +3,8 @@ from pathlib import Path
 from contextlib import closing
 import sqlite3,subprocess,tempfile,uuid
 root=Path(__file__).resolve().parent.parent
-base='Utilities/Game_Editor/Level_Editor'
-script=root/'Resources/Appeal'/base/('Links_'+uuid.uuid4().hex+'.Appeal')
+base='Utilities/Game_Editor/Level_Editor_2D'
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Links_'+uuid.uuid4().hex+'.Appeal')
 try:
  with tempfile.TemporaryDirectory(prefix='Level_Links_',dir=root/'Tests') as temp:
     folder=Path(temp)

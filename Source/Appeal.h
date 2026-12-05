@@ -25,6 +25,8 @@ using Appeal_Dictionary= void (*)(Data_Source *Data);
 class Appeal
 {
     public:
+    Appeal();
+    bool Failed = false;
     bool Done = false;
     bool Debug_Mode = false;
     ~Appeal();
@@ -34,7 +36,11 @@ class Appeal
     std::string Appeal_Folder = Resource_Folder + "/Appeal";
     std::string Modules_Folder = Resource_Folder + "/Modules";
     std::string Extensions_Folder = Resource_Folder + "/Extensions";
+    std::string Installation_Folder, Plugins_Folder, App_Folder, Project_Folder, Storage_Root;
     void Set_Resource_Folder(std::string Folder);
+    std::string Open_App(std::string Folder,std::string Project="");
+    void Configure_Module_Paths(const std::string &Name);
+    std::string Resolve_Script(const std::string &Name);
 
     Data_Source_Manager Data_Manager;
 
@@ -52,6 +58,7 @@ class Appeal
     bool Add_Script(std::string Name);
     void Run();
     void Run(std::string Name);
+    std::vector<std::string> Preprocess_Expression(const std::vector<std::string> &Script);
 
 
     //Functions for evaluating data

@@ -1,0 +1,7 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Storage_Examples",
+  "name": "Storage Examples",
+  "type": "Other",
+  "entry": "Appeal/Main.Appeal"
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Game_Examples",
+  "name": "Game Examples",
+  "type": "Other",
+  "entry": "Appeal/Examples/Game/Interactions.Appeal",
+  "version": "0.1.0"
+}

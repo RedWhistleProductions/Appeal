@@ -1,0 +1,8 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Getting_Started",
+  "name": "Getting Started",
+  "type": "Other",
+  "entry": "Appeal/Main.Appeal",
+  "version": "0.1.0"
+}

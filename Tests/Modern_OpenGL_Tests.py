@@ -4,7 +4,7 @@ import os,subprocess,tempfile,shutil,uuid
 root=Path(__file__).resolve().parents[1]
 plugin='Appeal_SDL2_Modern_OpenGL_Graphics'
 legacy='Appeal_SDL2_Legacy_OpenGL_Graphics'
-base=root/'Resources/Modules/Appeal_Module_Graphics'/plugin
+base=root/'Plugins/Graphics'/plugin
 env=dict(os.environ,PATH=str(root)+os.pathsep+os.environ.get('PATH',''))
 with tempfile.TemporaryDirectory(prefix='Modern_GL_') as temp:
  folder=Path(temp)
@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory(prefix='Modern_GL_') as temp:
  print(result.stdout.strip())
  resources=folder/'Resources';shaders=resources/'Graphics/Shaders';meshes=resources/'Graphics/Meshes'
  shaders.mkdir(parents=True);meshes.mkdir(parents=True)
- for path in (root/'Resources/Graphics/Shaders/Modern_OpenGL').iterdir():shutil.copy2(path,shaders/path.name)
+ for path in (root/'Resources/Examples/Getting_Started/Graphics/Shaders/Modern_OpenGL').iterdir():shutil.copy2(path,shaders/path.name)
  reference=Path(r'C:/Users/Billy/Documents/Bin/C++/Archive/SDL2_GL_Test/Resources/Shaders')
  # Reference fixtures are also kept in Tests for portability to other checkouts.
  if not reference.exists():reference=root/'Tests/Fixtures/SDL2_GL_Test_Shaders'
@@ -51,7 +51,7 @@ with tempfile.TemporaryDirectory(prefix='Modern_GL_') as temp:
  source=(base/'src/main.cpp').read_text()
  exports=re.findall(r'extern "C"\s+[^\n(]*?\b([A-Za-z_]\w*)\s*\(',source)
  for backend in [legacy,plugin]:
-  library=ctypes.WinDLL(str(root/'Resources/Modules/Appeal_Module_Graphics'/backend/(backend+'.dll')),winmode=0)
+  library=ctypes.WinDLL(str(root/'Modules/Appeal_Module_Graphics'/backend/(backend+'.dll')),winmode=0)
   for name in exports:assert getattr(library,name),f'{backend}: missing {name}'
  print(f'GRAPHICS_API_PARITY_PASSED ({len(exports)} exports)')
  # Exercise the new example and the existing game/physics/scripts through the real host.
@@ -63,7 +63,7 @@ with tempfile.TemporaryDirectory(prefix='Modern_GL_') as temp:
   body=body.replace(marker,'Set_Var Check_Frame 0\nLoop While Var Check_Frame < 5\n')
   insert='    Graphics Update' if name.endswith('Modern_OpenGL') else '    Input Update Default'
   body=body.replace(insert,'    Set_Var Check_Frame (Add Var Check_Frame 1)\n'+insert,1)
-  script=root/'Resources/Appeal/Test'/('Modern_Host_'+uuid.uuid4().hex+'.Appeal')
+  script=root/'Resources/Examples/Getting_Started/Appeal/Test'/('Modern_Host_'+uuid.uuid4().hex+'.Appeal')
   try:
    script.write_text(body)
    result=subprocess.run([str(root/'Appeal.exe'),'Test/'+script.stem],cwd=root,env=dict(env,APPEAL_RESOURCE_FOLDER=str(root/'Resources')),capture_output=True,text=True,timeout=30)

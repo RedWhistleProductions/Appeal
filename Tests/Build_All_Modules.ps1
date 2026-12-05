@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 $root=(Get-Location).Path
-$projects=Get-ChildItem Resources/Modules -Directory | ForEach-Object { $_; Get-ChildItem -LiteralPath $_.FullName -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'Makefile') } }
+$projects=Get-ChildItem Modules -Directory | ForEach-Object { $_; Get-ChildItem -LiteralPath $_.FullName -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'Makefile') } }
 foreach($project in $projects) {
     $output=& make -C $project.FullName -f Makefile -j4 2>&1
     if($LASTEXITCODE -ne 0){ $output; throw "Build failed: $($project.Name)" }

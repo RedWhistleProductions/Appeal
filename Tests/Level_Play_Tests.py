@@ -2,8 +2,8 @@
 from pathlib import Path
 import subprocess,tempfile,uuid,shutil
 root=Path(__file__).resolve().parent.parent
-base='Utilities/Game_Editor/Level_Editor'
-script=root/'Resources/Appeal'/base/('Play_Test_'+uuid.uuid4().hex+'.Appeal')
+base='Utilities/Game_Editor/Level_Editor_2D'
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Play_Test_'+uuid.uuid4().hex+'.Appeal')
 def run(folder,body):
     script.write_text('Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Input Appeal_SDL2_Input\nAdd_Dynamic_Module Files Appeal_Standard_Files\nAdd_Dynamic_Module Storage Appeal_SQLite_Storage\nAdd_Dynamic_Module World Appeal_Standard_World\n'+
         f'Storage Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\n'+
@@ -15,7 +15,7 @@ try:
  with tempfile.TemporaryDirectory(prefix='Level_Play_',dir=root/'Tests') as temp:
     folder=Path(temp)
     images=folder/'Graphics/Sprites/Examples';images.mkdir(parents=True)
-    shutil.copyfile(root/'Resources/Graphics/Sprites/Examples/Place_Holder_Tiles.png',images/'Place_Holder_Tiles.png')
+    shutil.copyfile(root/'Resources/Examples/Getting_Started/Graphics/Sprites/Examples/Place_Holder_Tiles.png',images/'Place_Holder_Tiles.png')
     assert run(folder,"""
 Call TE_New
 Call LE_New

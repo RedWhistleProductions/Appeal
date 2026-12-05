@@ -6,13 +6,13 @@ import tempfile
 import uuid
 
 root = Path(__file__).resolve().parent.parent
-script = root / 'Resources/Appeal/Utilities/Game_Editor/Level_Editor/Tile_Editor' / ('Brush_Visibility_' + uuid.uuid4().hex + '.Appeal')
+script = root / 'Apps/Utility/Game_Editor/Appeal/Utilities/Game_Editor/Level_Editor_2D/Tile_Editor' / ('Brush_Visibility_' + uuid.uuid4().hex + '.Appeal')
 try:
     with tempfile.TemporaryDirectory(prefix='Brush_Visibility_', dir=root / 'Tests') as temp:
         folder = Path(temp)
         images = folder / 'Graphics/Sprites/Examples'
         images.mkdir(parents=True)
-        shutil.copyfile(root / 'Resources/Graphics/Sprites/Examples/Place_Holder_Tiles.png', images / 'Place_Holder_Tiles.png')
+        shutil.copyfile(root / 'Resources/Examples/Getting_Started/Graphics/Sprites/Examples/Place_Holder_Tiles.png', images / 'Place_Holder_Tiles.png')
         script.write_text(
             'Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\n'
             'Add_Dynamic_Module Files Appeal_Standard_Files\n'
@@ -21,8 +21,8 @@ try:
             f'Graphics Set_Paths "{folder.as_posix()}"\n'
             f'Files Set_Paths "{folder.as_posix()}"\n'
             f'Storage Set_Paths "{folder.as_posix()}"\n' + '''
-Run "Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog"
-Run "Utilities/Game_Editor/Level_Editor/Tile_Editor/Editor"
+Run "Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog"
+Run "Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Editor"
 Graphics Add_Window Main "Brush visibility check" 1280 800
 Graphics Set_GUI_Editor_Mode True
 Graphics Set_GUI_Docking True
@@ -70,7 +70,7 @@ Print Var Text
 Graphics Close_All
 Done
 ''')
-        result = subprocess.run([str(root / 'Appeal.exe'), 'Utilities/Game_Editor/Level_Editor/Tile_Editor/' + script.stem],
+        result = subprocess.run([str(root / 'Appeal.exe'), 'Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/' + script.stem],
                                 cwd=root, capture_output=True, text=True, timeout=30)
         assert result.returncode == 0 and not result.stderr, (result.stdout, result.stderr)
         assert result.stdout.strip().splitlines() == [

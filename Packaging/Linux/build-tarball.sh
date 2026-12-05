@@ -14,7 +14,7 @@ rm -rf "$STAGE"
 mkdir -p "$STAGE"
 
 cp Appeal "$STAGE/"
-cp -R Resources "$STAGE/"
+cp -R Modules Plugins Extensions Resources Apps "$STAGE/"
 cp README.md "$STAGE/"
 cp LICENSE "$STAGE/"
 cp VERSION "$STAGE/"

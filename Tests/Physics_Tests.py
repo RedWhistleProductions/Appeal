@@ -2,11 +2,11 @@
 from pathlib import Path
 import os,platform,subprocess,tempfile,uuid
 root=Path(__file__).resolve().parents[1]
-physics=root/'Resources/Modules/Appeal_Module_Physics'
+physics=root/'Modules/Appeal_Module_Physics'
 windows=os.name=='nt';system=platform.system().lower()
 env=dict(os.environ,APPEAL_RESOURCE_FOLDER=str(root/'Resources'))
 def run_script(body):
- path=root/'Resources/Appeal/Test'/('Collision_'+uuid.uuid4().hex+'.Appeal')
+ path=root/'Resources/Examples/Getting_Started/Appeal/Test'/('Collision_'+uuid.uuid4().hex+'.Appeal')
  try:
   path.write_text(body+'\nDone\n')
   result=subprocess.run([str(root/'Appeal.exe'),'Test/'+path.stem],cwd=root,env=env,capture_output=True,text=True,timeout=30)
@@ -89,6 +89,6 @@ Print (Mechanics Get NPC Mode)
   assert output[:2]==['1','1'] and abs(float(output[2])-50)<2,output
   assert output[3:]==['Swimming','Swimming','Ladder','Ladder','Climbing','Climbing','Vehicle','Vehicle','Ground'],output
  if windows:
-  output=run_script((root/'Resources/Appeal/Test/Physics_Integration.Appeal').read_text().removesuffix('Done\n'))
+  output=run_script((root/'Resources/Examples/Getting_Started/Appeal/Test/Physics_Integration.Appeal').read_text().removesuffix('Done\n'))
   assert float(output[0])>600 and output[1]=='1' and abs(float(output[2]))<2,output
 print('Physics DLL, player/NPC mode, and Sprite Garden integration tests passed')

@@ -1,4 +1,4 @@
-#include "../Resources/Modules/Appeal_Module_Graphics/src/Animations.h"
+#include "../Modules/Appeal_Module_Graphics/src/Animations.h"
 #include <cstdlib>
 #include <iostream>
 #define REQUIRE(condition) do { if(!(condition)) { std::cerr << "Failed: " #condition << " at line " << __LINE__ << std::endl; std::exit(1); } } while(false)

@@ -1,0 +1,8 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Audio_Examples",
+  "name": "Audio Examples",
+  "type": "Other",
+  "entry": "Appeal/Examples/Audio/Using_A_Playlist.Appeal",
+  "version": "0.1.0"
+}

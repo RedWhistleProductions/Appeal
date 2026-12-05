@@ -6,7 +6,7 @@ import tempfile
 import uuid
 
 root = Path(__file__).resolve().parent.parent
-deps = root / 'Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/windows-x64'
+deps = root / 'Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps/windows-x64'
 with tempfile.TemporaryDirectory(prefix='Editor_Workspace_', dir=root / 'Tests') as temp:
     folder = Path(temp)
     executable = folder / 'Check.exe'
@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory(prefix='Editor_Workspace_', dir=root / 'Tests')
         subprocess.run([str(executable), str(folder)], cwd=root, env=env, check=True, timeout=30)
 
 # Verify the module bridge and expression return through the real interpreter.
-script = root / 'Resources/Appeal/Test' / ('Fullscreen_' + uuid.uuid4().hex + '.Appeal')
+script = root / 'Resources/Examples/Getting_Started/Appeal/Test' / ('Fullscreen_' + uuid.uuid4().hex + '.Appeal')
 try:
     script.write_text('Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nGraphics Add_Window Main "Fullscreen API" 800 600\nPrint (Graphics Toggle_Fullscreen Main)\nPrint (Graphics Toggle_Fullscreen Main)\nPrint (Graphics Toggle_Fullscreen Missing)\nGraphics Close_All\nDone\n')
     result = subprocess.run([str(root/'Appeal.exe'), 'Test/'+script.stem], cwd=root, capture_output=True, text=True, timeout=30)

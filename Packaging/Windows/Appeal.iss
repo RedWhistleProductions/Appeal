@@ -11,24 +11,31 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
+ChangesAssociations=yes
 OutputDir=..\..\Dist
 OutputBaseFilename=Appeal-{#MyAppVersion}-windows-x64-installer
 Compression=lzma
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-SetupIconFile=..\..\Resources\Graphics\Icons\red_whistle_icon.ico
+SetupIconFile=..\..\Resources\Examples\Getting_Started\Graphics\Icons\red_whistle_icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
+[Tasks]
+Name: "associateapkg"; Description: "Associate .apkg app packages with Appeal"; GroupDescription: "File associations:"; Flags: checkedonce
+
+[Registry]
+Root: HKA; Subkey: "Software\Classes\.apkg"; ValueType: string; ValueName: ""; ValueData: "Appeal.AppPackage"; Flags: uninsdeletevalue; Tasks: associateapkg
+Root: HKA; Subkey: "Software\Classes\.apkg\OpenWithProgids"; ValueType: string; ValueName: "Appeal.AppPackage"; ValueData: ""; Flags: uninsdeletevalue; Tasks: associateapkg
+Root: HKA; Subkey: "Software\Classes\Appeal.AppPackage"; ValueType: string; ValueName: ""; ValueData: "Appeal App Package"; Flags: uninsdeletekey; Tasks: associateapkg
+Root: HKA; Subkey: "Software\Classes\Appeal.AppPackage\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExeName},0"; Tasks: associateapkg
+Root: HKA; Subkey: "Software\Classes\Appeal.AppPackage\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: associateapkg
+
 [Files]
-Source: "..\..\Appeal.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\..\Resources\*"; DestDir: "{userdocs}\Appeal\Resources"; Flags: ignoreversion recursesubdirs createallsubdirs onlyifdoesntexist
-Source: "..\..\README.md"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\..\VERSION"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\..\Dist\Project_Resource_Release\Staging\Appeal\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Appeal"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{userdocs}\Appeal"
+Name: "{group}\Appeal"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Launch Appeal"; Flags: nowait postinstall skipifsilent; WorkingDir: "{userdocs}\Appeal"
+Filename: "{app}\{#MyAppExeName}"; Description: "Launch Appeal"; Flags: nowait postinstall skipifsilent; WorkingDir: "{app}"

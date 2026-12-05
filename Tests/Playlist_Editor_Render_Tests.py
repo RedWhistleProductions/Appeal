@@ -4,7 +4,7 @@ from contextlib import closing
 import os, sqlite3, subprocess, tempfile, uuid, wave
 root=Path(__file__).resolve().parent.parent
 base='Utilities/Game_Editor/Playlist_Editor'
-script=root/'Resources/Appeal'/base/('Render_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Render_'+uuid.uuid4().hex+'.Appeal')
 frame=script.with_name('Frame_'+uuid.uuid4().hex+'.Appeal')
 try:
  with tempfile.TemporaryDirectory(prefix='Playlist_Render_',dir=root/'Tests') as temp:
@@ -12,7 +12,7 @@ try:
     with wave.open(str(music/'Song One.wav'),'wb') as w:
         w.setparams((1,2,22050,0,'NONE','not compressed'));w.writeframes(b'\0\0'*2205)
     (music/'Ignore.txt').write_text('Not music')
-    deps=root/'Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps'
+    deps=root/'Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps'
     objects=[str(p) for p in (root/'Obj/Windows').glob('*.o') if p.name!='main.o']
     exe=folder/'Check.exe'
     subprocess.run(['g++','-std=c++17','-pthread','-ISource','-I'+str(deps/'windows-x64/include/SDL2'),'-I'+str(deps/'imgui'),

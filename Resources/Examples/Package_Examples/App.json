@@ -1,0 +1,7 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Package_Examples",
+  "name": "Package Examples",
+  "type": "Other",
+  "entry": "Appeal/Main.Appeal"
+}

@@ -2,9 +2,9 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $id = 'Auto_Play_Smoke_' + [guid]::NewGuid().ToString('N')
-$scriptPath = Join-Path $root "Resources/Appeal/Test/$id.Appeal"
-$shortPath = Join-Path $root "Resources/Audio/Music/${id}_short.wav"
-$longPath = Join-Path $root "Resources/Audio/Music/${id}_long.wav"
+$scriptPath = Join-Path $root "Resources/Examples/Getting_Started/Appeal/Test/$id.Appeal"
+$shortPath = Join-Path $root "Resources/Examples/Getting_Started/Audio/Music/${id}_short.wav"
+$longPath = Join-Path $root "Resources/Examples/Getting_Started/Audio/Music/${id}_long.wav"
 
 function Write-SilentWave($path, $seconds) {
     $samples = [int](44100 * $seconds)

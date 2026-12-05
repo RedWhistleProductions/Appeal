@@ -2,13 +2,13 @@
 from pathlib import Path
 import datetime,http.client,os,socket,ssl,subprocess,sys,tempfile,time,uuid,warnings
 root=Path(__file__).resolve().parent.parent
-sys.path.insert(0,str(root/'Resources/Modules/Appeal_Module_Security/Appeal_Sodium_Security/.deps/verifier'))
+sys.path.insert(0,str(root/'Plugins/Security/Appeal_Sodium_Security/.deps/verifier'))
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes,serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.x509.oid import NameOID
 from ipaddress import ip_address
-script=root/'Resources/Appeal/Test'/('HTTPS_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Resources/Examples/Getting_Started/Appeal/Test'/('HTTPS_'+uuid.uuid4().hex+'.Appeal')
 def port():
     with socket.socket() as s:s.bind(('127.0.0.1',0));return s.getsockname()[1]
 def save_key(path,key):path.write_bytes(key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
@@ -23,7 +23,7 @@ try:
     save_key(folder/'wrong-key.pem',ec.generate_private_key(ec.SECP256R1()))
     page=b'<html>Appeal HTTPS verified</html>';(folder/'index.html').write_bytes(page)
     exe=folder/'HTTPS.exe';subprocess.run(['g++','-std=c++17','Tests/Network_HTTPS_Driver.cpp','-o',str(exe)],cwd=root,check=True)
-    secure,plain=port(),port();plugin=root/'Resources/Modules/Appeal_Module_Network/Appeal_SDL2_Network/Appeal_SDL2_Network.dll'
+    secure,plain=port(),port();plugin=root/'Plugins/Network/Appeal_SDL2_Network/Appeal_SDL2_Network.dll'
     process=subprocess.Popen([str(exe),str(plugin),str(folder/'cert.pem'),str(folder/'key.pem'),str(folder),str(secure),str(plain)],cwd=root,env=dict(os.environ,PATH=str(root)+os.pathsep+os.environ.get('PATH','')),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
     try:
         assert process.stdout.readline().strip()=='READY'
@@ -59,7 +59,7 @@ try:
         if process.poll() is None:process.kill();process.communicate()
     # HTTPS also works with no SDL/plaintext listeners in the socket set.
     development=folder/'development'
-    helper=root/'Resources/Modules/Appeal_Module_Network/Appeal_SDL2_Network/Packaging/Create_Development_Certificate.py'
+    helper=root/'Plugins/Network/Appeal_SDL2_Network/Packaging/Create_Development_Certificate.py'
     generated=subprocess.run([sys.executable,str(helper),str(development)],cwd=root,capture_output=True,text=True,timeout=15)
     assert generated.returncode==0,(generated.stdout,generated.stderr)
     dev_context=ssl.create_default_context(cafile=str(development/'server.crt'))

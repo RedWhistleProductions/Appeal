@@ -89,10 +89,15 @@ std::vector<std::string> Data_Source_Preprocessor::Collect_Expression()
     // Return/Done cannot cross this boundary into the caller's source.
     std::vector<std::string> Script;
     int Depth = 1;
+    int Braces = 0;
     while(Depth > 0)
     {
         std::string Token = Get_Raw_Data();
-        if(Token == "Return" || Token == "Done")
+        if(Token == "{") ++Braces;
+        if(Token == "}") --Braces;
+        if((Token == "Return" || Token == "Done") && Braces == 0)
+            throw std::runtime_error("Missing ) before end of source");
+        if(Raw_Data->Current_Source()->End_Of_Source())
             throw std::runtime_error("Missing ) before end of source");
         if(Token == "(") ++Depth;
         if(Token == ")") --Depth;

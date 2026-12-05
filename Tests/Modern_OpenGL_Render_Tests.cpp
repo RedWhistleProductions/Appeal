@@ -47,7 +47,7 @@ int main(int argc, char **argv) {
     Check(argc > 1, "resources path required");
     Library library;
     auto &p = library.Plugin;
-    p = LoadLibraryA("Resources/Modules/Appeal_Module_Graphics/"
+    p = LoadLibraryA("Modules/Appeal_Module_Graphics/"
                      "Appeal_SDL2_Modern_OpenGL_Graphics/"
                      "Appeal_SDL2_Modern_OpenGL_Graphics.dll");
     Check(p, "load modern DLL");

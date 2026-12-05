@@ -5,7 +5,7 @@ import os, sqlite3, subprocess, tempfile, uuid, wave
 
 root = Path(__file__).resolve().parent.parent
 base = 'Utilities/Game_Editor/Playlist_Editor'
-script = root / 'Resources/Appeal' / base / ('Test_' + uuid.uuid4().hex + '.Appeal')
+script = root / 'Apps/Utility/Game_Editor/Appeal'/base / ('Test_' + uuid.uuid4().hex + '.Appeal')
 
 def run(folder, body):
     script.write_text('Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Storage Appeal_SQLite_Storage\n'

@@ -2,7 +2,7 @@
 from pathlib import Path
 import os,subprocess,tempfile,struct,zlib
 ROOT=Path(__file__).resolve().parents[1]
-deps=ROOT/'Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps'
+deps=ROOT/'Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/.deps'
 with tempfile.TemporaryDirectory(prefix='Arcade_Render_',dir=ROOT/'Tests') as tmp:
     folder=Path(tmp);setup=folder/'Setup.Appeal';frame=folder/'Frame.Appeal';command=folder/'Command.Appeal';exe=folder/'Check.exe'
     setup.write_text('''Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics

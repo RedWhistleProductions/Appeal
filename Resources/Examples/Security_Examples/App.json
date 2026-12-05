@@ -1,0 +1,8 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Security_Examples",
+  "name": "Security Examples",
+  "type": "Other",
+  "entry": "Appeal/Examples/Security/Encrypt_Text.Appeal",
+  "version": "0.1.0"
+}

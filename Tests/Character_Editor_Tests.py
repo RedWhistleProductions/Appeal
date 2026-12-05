@@ -4,13 +4,13 @@ import subprocess,tempfile,uuid,sqlite3
 from contextlib import closing
 root=Path(__file__).resolve().parent.parent
 base='Utilities/Game_Editor/Character_Editor'
-script=root/'Resources/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
+script=root/'Apps/Utility/Game_Editor/Appeal'/base/('Test_'+uuid.uuid4().hex+'.Appeal')
 def run(folder,body,host=False):
     setup='Add_Dynamic_Module Graphics Appeal_SDL2_Legacy_OpenGL_Graphics\nAdd_Dynamic_Module Files Appeal_Standard_Files\nAdd_Dynamic_Module Storage Appeal_SQLite_Storage\n'
     if host: setup+='Add_Dynamic_Module World Appeal_Standard_World\n'
     setup+=f'Storage Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\n'
     if host:
-        setup+='Run Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog\nRun Utilities/Game_Editor/Level_Editor/Tile_Editor/Editor\nRun Utilities/Game_Editor/Level_Editor/Editor\nRun Utilities/Game_Editor/Editor\n'
+        setup+='Run Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog\nRun Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Editor\nRun Utilities/Game_Editor/Level_Editor_2D/Editor\nRun Utilities/Game_Editor/Editor\n'
     else:setup+='Storage Open Tile_Editor\n'
     script.write_text(setup+f'Run {base}/Editor\n'+body+'\nStorage Close Tile_Editor\nGraphics Close_All\nDone\n')
     result=subprocess.run([str(root/'Appeal.exe'),base+'/'+script.stem],cwd=root,capture_output=True,text=True,timeout=30)
@@ -145,14 +145,14 @@ Print Var CE_Name
     assert out==['Character saved.','Character','2','50.5','Level','GUI_Name','250.0','First','Second','Second','Other'],out
     with closing(sqlite3.connect(folder/'Storage/Tile_Editor.appealdb')) as db:
         assert db.execute("SELECT Default_Name FROM Editor_Characters WHERE Game_Name='First' ORDER BY Default_Name").fetchall()==[('Bob',),('GUI_Name',)]
-    standalone=(root/'Resources/Appeal'/base/'Main.Appeal').read_text()
+    standalone=(root/'Apps/Utility/Game_Editor/Appeal'/base/'Main.Appeal').read_text()
     standalone=standalone.replace('Storage Open Tile_Editor',f'Storage Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\nStorage Open Tile_Editor')
     standalone=standalone.replace('Loop While Var CE_Running == 1','Set_Var CE_Tick 0\nLoop While Var CE_Tick < 2').replace('    Graphics Update','    Graphics Update\n    Set_Var CE_Tick (Add Var CE_Tick 1)')
     script.write_text(standalone)
     result=subprocess.run([str(root/'Appeal.exe'),base+'/'+script.stem],cwd=root,capture_output=True,text=True,timeout=30)
     assert result.returncode==0 and not result.stderr,(result.stdout,result.stderr)
-    host_main=(root/'Resources/Appeal/Utilities/Game_Editor/Main.Appeal').read_text()
-    host_main=host_main.replace('Run "Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog"',f'Storage Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\nRun "Utilities/Game_Editor/Level_Editor/Tile_Editor/Catalog"')
+    host_main=(root/'Apps/Utility/Game_Editor/Appeal/Utilities/Game_Editor/Main.Appeal').read_text()
+    host_main=host_main.replace('Run "Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog"',f'Storage Set_Paths "{folder.as_posix()}"\nFiles Set_Paths "{folder.as_posix()}"\nGraphics Set_Paths "{folder.as_posix()}"\nRun "Utilities/Game_Editor/Level_Editor_2D/Tile_Editor/Catalog"')
     host_main=host_main.replace('Loop While Var TE_Open == 1','Set_Var CE_Tick 0\nLoop While Var CE_Tick < 2').replace('    Graphics Update','    Graphics Update\n    Set_Var CE_Tick (Add Var CE_Tick 1)')
     script.write_text(host_main)
     result=subprocess.run([str(root/'Appeal.exe'),base+'/'+script.stem],cwd=root,capture_output=True,text=True,timeout=30)

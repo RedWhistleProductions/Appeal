@@ -118,7 +118,7 @@ On Windows, the test executable can also check the rebuilt Input DLL with a
 deterministic getter (no hardware input required):
 
 ```powershell
-.\Obj\Windows\Preprocessor_Tests.exe .\Resources\Modules\Appeal_Module_Input\Appeal_Module_Input.dll
+.\Obj\Windows\Preprocessor_Tests.exe .\Modules\Appeal_Module_Input\Appeal_Module_Input.dll
 ```
 
 The forward-only source test verifies the token interface, not a live TCP session.

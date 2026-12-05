@@ -1,0 +1,8 @@
+{
+  "schema": "appeal.app.v1",
+  "id": "Input_Examples",
+  "name": "Input Examples",
+  "type": "Other",
+  "entry": "Appeal/Main.Appeal",
+  "version": "0.1.0"
+}

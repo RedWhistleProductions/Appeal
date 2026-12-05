@@ -9,7 +9,7 @@
 template<class T>T Fn(HMODULE p,const char*n){auto f=GetProcAddress(p,n);CHECK(f);return reinterpret_cast<T>(f);}
 int main(int argc,char**argv){
  CHECK(argc==4);
- auto p=LoadLibraryA("Resources/Modules/Appeal_Module_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");CHECK(p);
+ auto p=LoadLibraryA("Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics.dll");CHECK(p);
  Fn<void(*)(std::string)>(p,"Set_Paths")(argv[1]);
  Fn<void(*)(std::string,std::string,int,int)>(p,"Add_Window")("Main","Screen blend",800,600);
  Fn<void(*)(bool)>(p,"Set_GUI_Docking")(false);Fn<void(*)(bool)>(p,"Set_GUI_Visible")(true);SDL_SetHint("APPEAL_INPUT_FOCUS","GUI");
@@ -20,11 +20,11 @@ int main(int argc,char**argv){
  CHECK(!blend("Bad","missing.png",argv[3],0));
  for(float alpha:{0.0f,0.5f,1.0f}){
   for(int i=0;i<4;++i){begin("Screen Preview");CHECK(blend("Screen",argv[2],argv[3],alpha));end();render();update();}
-  unsigned char rgb[3];glFinish();glReadBuffer(GL_FRONT);glReadPixels(400,300,1,1,GL_RGB,GL_UNSIGNED_BYTE,rgb);
+  unsigned char rgb[3];glFinish();glReadBuffer(GL_BACK);glReadPixels(400,300,1,1,GL_RGB,GL_UNSIGNED_BYTE,rgb);
   CHECK(std::abs(int(rgb[0])-int(255*(1-alpha)))<=3);CHECK(rgb[1]<3);CHECK(std::abs(int(rgb[2])-int(255*alpha))<=3);
  }
 
- auto audio=LoadLibraryA("Resources/Modules/Appeal_Module_Audio/Appeal_SDL2_Audio/Appeal_SDL2_Audio.dll");CHECK(audio);
+ auto audio=LoadLibraryA("Plugins/Audio/Appeal_SDL2_Audio/Appeal_SDL2_Audio.dll");CHECK(audio);
  Fn<void(*)()>(audio,"Constructor")();
  auto sfx=std::string(argv[1])+"/Splash.wav";
  Fn<void(*)(std::string,std::string)>(audio,"Load_SFX")("Splash",sfx);
