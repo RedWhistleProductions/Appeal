@@ -1,0 +1,32 @@
+[
+  {
+    "source": "Male_v0_2.blend",
+    "export": "Male_v0_2.glb",
+    "blender": "5.3.0",
+    "options": {
+      "filepath": "Male_v0_2.glb",
+      "export_format": "GLB",
+      "export_animation_mode": "ACTIONS"
+    },
+    "actions": [
+      "Idle",
+      "Walk_InPlace",
+      "Wave"
+    ]
+  },
+  {
+    "source": "Female_v0_2.blend",
+    "export": "Female_v0_2.glb",
+    "blender": "5.3.0",
+    "options": {
+      "filepath": "Female_v0_2.glb",
+      "export_format": "GLB",
+      "export_animation_mode": "ACTIONS"
+    },
+    "actions": [
+      "Idle",
+      "Walk_InPlace",
+      "Wave"
+    ]
+  }
+]

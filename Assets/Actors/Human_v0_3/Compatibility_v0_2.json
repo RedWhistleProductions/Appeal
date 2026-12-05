@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "v0_2_joint_prefix": "first 19 names, parents and rest positions identical",
+  "materials": "slot names/order unchanged",
+  "morphs": "names/order unchanged",
+  "existing_clips": "all original sampler key values, target names/paths and interpolation modes exactly preserved in both GLBs",
+  "added_joints": 30,
+  "new_clip": "Hand_Open_Close, 30 finger rotation channels",
+  "runtime_installation": "not installed; integrated v0.2 preserved"
+}

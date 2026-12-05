@@ -1,0 +1,16 @@
+{
+  "assets": {
+    "Male_v0_3.glb": "a8a772c450bf2564bf85187750e908ee5874ee4e25150255a01c05f3bcfcdbdd",
+    "Female_v0_3.glb": "4dd28b6583f7f1eb8feca6046e4974f8f5e94775cb29f114aa8391ea0a64f6f2"
+  },
+  "rendered_assets": {
+    "Female_v0_3.glb": "c247253fccb91ede81add00a0445b81fc32af891916ba33ad6c335d44b0d8bd9",
+    "Male_v0_3.glb": "123da0df5434b794bf99aaf7b95ae316fa27dc6566ead9a929842449929b1ca5"
+  },
+  "checks": "isolated structural/rebuild, manifest names, app byte identity, importer/shared rig/bind pose, clips, morphs, retained-FBO rendered views and nonempty distinct pixels passed",
+  "recording": "not exercised",
+  "blender_reexport": {
+    "blender": "5.3.0",
+    "export": "GLB, ACTIONS, skins and morphs; defaults otherwise"
+  }
+}

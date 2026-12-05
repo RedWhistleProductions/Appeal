@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "scope": "Existing native .blend to temporary Blender GLB to hardened Appeal importer/render/record/decode; original source GLBs untouched",
+  "structure": [
+    {
+      "file": "Male_v0_2.glb",
+      "joint_hierarchy": "preserved",
+      "material_slots": "preserved",
+      "clips": "preserved",
+      "morphs": "preserved",
+      "sha256": "117503598e421661b1ad76c58f4da9ff95f5ff75677f20cf7687a03d070d69c4"
+    },
+    {
+      "file": "Female_v0_2.glb",
+      "joint_hierarchy": "preserved",
+      "material_slots": "preserved",
+      "clips": "preserved",
+      "morphs": "preserved",
+      "sha256": "cada2c3ade61ddd7aa651abd4c9f32a3f05e1e9e6750358b3cb774106eb1c77a"
+    }
+  ],
+  "preview_comparison": [
+    {
+      "view": "Front",
+      "mean_absolute_RGB_byte_difference": 0.00011754918981481481
+    },
+    {
+      "view": "ThreeQuarter",
+      "mean_absolute_RGB_byte_difference": 0.00011348017939814814
+    },
+    {
+      "view": "Side",
+      "mean_absolute_RGB_byte_difference": 6.058304398148148e-05
+    },
+    {
+      "view": "Wave",
+      "mean_absolute_RGB_byte_difference": 0.0006080910011574075
+    },
+    {
+      "view": "Walk_InPlace",
+      "mean_absolute_RGB_byte_difference": 0.00011393229166666667
+    }
+  ],
+  "default_window_capture": "Not validated by this retained-framebuffer test"
+}

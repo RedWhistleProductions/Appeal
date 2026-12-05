@@ -1,0 +1,16 @@
+{
+  "method": "retained framebuffer; no window-front-buffer capture",
+  "tests": [
+    "Male_v0_3.glb: importer, bind pose, weights, normals, clips and morph checks passed",
+    "Female_v0_3.glb: importer, bind pose, weights, normals, clips and morph checks passed",
+    "SHARED_RIG_IDENTITY_PASSED",
+    "RENDERED_PREVIEW_DECODED_PIXEL_ROUNDTRIP_PASSED",
+    "HUMAN_V0_3_RUNTIME_RENDER_PASSED"
+  ],
+  "decoded_video": "first and 1-second frames match submitted RGBA byte-for-byte; motion verified",
+  "assets": {
+    "Female_v0_3.glb": "c247253fccb91ede81add00a0445b81fc32af891916ba33ad6c335d44b0d8bd9",
+    "Male_v0_3.glb": "123da0df5434b794bf99aaf7b95ae316fa27dc6566ead9a929842449929b1ca5"
+  },
+  "graphics_dll_sha256": "2998c75ee7ce895c34d6b2dc677b6998be4dc2365cd8e6d90ebc02910a5137c0"
+}

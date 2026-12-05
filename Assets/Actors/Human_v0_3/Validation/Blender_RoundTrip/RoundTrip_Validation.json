@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "scope": "Existing native .blend to temporary Blender GLB to hardened Appeal importer/render/record/decode; original source GLBs untouched",
+  "structure": [
+    {
+      "file": "Male_v0_3.glb",
+      "joint_hierarchy": "preserved",
+      "material_slots": "preserved",
+      "clips": "preserved",
+      "morphs": "preserved",
+      "sha256": "123da0df5434b794bf99aaf7b95ae316fa27dc6566ead9a929842449929b1ca5"
+    },
+    {
+      "file": "Female_v0_3.glb",
+      "joint_hierarchy": "preserved",
+      "material_slots": "preserved",
+      "clips": "preserved",
+      "morphs": "preserved",
+      "sha256": "c247253fccb91ede81add00a0445b81fc32af891916ba33ad6c335d44b0d8bd9"
+    }
+  ],
+  "preview_comparison": [
+    {
+      "view": "Front",
+      "mean_absolute_RGB_byte_difference": 0.00012613932291666668
+    },
+    {
+      "view": "ThreeQuarter",
+      "mean_absolute_RGB_byte_difference": 0.00010534215856481481
+    },
+    {
+      "view": "Side",
+      "mean_absolute_RGB_byte_difference": 5.967881944444444e-05
+    },
+    {
+      "view": "Wave",
+      "mean_absolute_RGB_byte_difference": 0.0016167534722222221
+    },
+    {
+      "view": "Walk_InPlace",
+      "mean_absolute_RGB_byte_difference": 0.00011890552662037037
+    },
+    {
+      "view": "Hand_Detail_Open",
+      "mean_absolute_RGB_byte_difference": 0.0004471390335648148
+    },
+    {
+      "view": "Hand_Detail_Closed",
+      "mean_absolute_RGB_byte_difference": 0.00039243344907407407
+    }
+  ],
+  "default_window_capture": "Not validated by this retained-framebuffer test"
+}

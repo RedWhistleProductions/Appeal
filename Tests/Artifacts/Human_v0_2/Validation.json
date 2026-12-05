@@ -1,0 +1,13 @@
+{
+  "assets": {
+    "Male_v0_2.glb": "2d23adfab03deb497a89c7c685d6fa17aed83182e8885c61720395104c3d8a19",
+    "Female_v0_2.glb": "ccb7450fad90cb762ffe4f4e0433b188718a18e510d3046d4dd0f7e2f46d9184"
+  },
+  "rendered_assets": {
+    "Female_v0_2.glb": "ccb7450fad90cb762ffe4f4e0433b188718a18e510d3046d4dd0f7e2f46d9184",
+    "Male_v0_2.glb": "2d23adfab03deb497a89c7c685d6fa17aed83182e8885c61720395104c3d8a19"
+  },
+  "checks": "isolated structural/rebuild, manifest names, app byte identity, importer/shared rig/bind pose, clips, morphs, retained-FBO rendered views and nonempty distinct pixels passed",
+  "recording": "not exercised",
+  "blender_reexport": "not exercised"
+}
