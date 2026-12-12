@@ -9,6 +9,6 @@
 
 [ ] Commit and push each repository in the project.
     Local commits prepared; remote publication blocked by automatic approval review.
-    Publication verification report: Obj/Repository_Publish_Report.json.
+    Prepared publication scope: Docs/Repository_Publish_Preview.md.
 
 Implementation and verification details: Docs/Native_GUI.md.
