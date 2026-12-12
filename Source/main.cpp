@@ -41,7 +41,38 @@ int main(int argc,char *argv[])
         if(argc>1&&std::string(argv[1])=="--help"){
             std::cout<<"Appeal <app-folder|App.json|archive|script> [--project <game-folder>] [--entry <relative-script>]\n"
                      <<"Appeal --install <app-or-component-package>\nAppeal --package <project-folder> <output.zip>\n"
-                     <<"Appeal --new <Game|Utility|Other> <name>\nAppeal --inspect <app>\nAppeal --browse [folder]\nAppeal --compile <project-folder|script> [output.AppealC]\n";return 0;
+                     <<"Appeal --new <Game|Utility|Other> <name>\nAppeal --inspect <app>\nAppeal --browse [folder]\nAppeal --compile <project-folder|script> [output.AppealC]\nAppeal --storyboard [game-project]\n";return 0;
+        }
+        if(argc>1&&std::string(argv[1])=="--storyboard"){
+            if(argc>3)throw std::runtime_error("Usage: Appeal --storyboard [game-project]");
+            auto editor=Apps::Engine_Root()/"Apps/Utility/Storyboard";
+            auto entry=app.Open_App(editor.string());
+            if(argc>2)app.Data_Manager.Variables["Storyboard_Project"]=fs::absolute(argv[2]).generic_string();
+            app.Run(entry);return app.Failed?1:0;
+        }
+        // A disposable test worker owns one real interpreter. The GUI never
+        // executes game code in its own process. EOF/reset destroys all state.
+        if(argc>1&&std::string(argv[1])=="--story-session"){
+            if(argc!=4)throw std::runtime_error("Usage: --story-session <project> <response-token>");
+            fs::path project=fs::canonical(argv[2]);
+            if(fs::exists(project/"App.json"))app.Open_App(project.string());
+            else app.Set_Resource_Folder(project.string());
+            app.Strict_Commands=true;
+            std::string script;
+            while(std::getline(std::cin,script)){
+                app.Failed=false;
+                try {
+                    auto file=Apps::Contained(project,script);
+                    if(file.extension()!=".appeal"&&file.extension()!=".Appeal")throw std::runtime_error("Expected an Appeal script");
+                    if(!fs::is_regular_file(file))throw std::runtime_error("Missing script: "+script);
+                    app.Run(file.generic_string());
+                }catch(const std::exception &e){app.Failed=true;std::cerr<<e.what()<<std::endl;}
+                // Done may leave nested callers on the stack; never resume them.
+                app.Finish_Test_Run();
+                std::cout<<'\n'<<argv[3]<<' '<<(app.Failed?"error":"returned")<<std::endl;
+                if(app.Failed)return 1; // A failed worker is replaced before reuse.
+            }
+            return 0;
         }
         if(argc>1&&std::string(argv[1])=="--browse")return Browse_Text(argc>2?fs::path(argv[2]):Apps::Library());
         if(argc>1&&std::string(argv[1])=="--new"){

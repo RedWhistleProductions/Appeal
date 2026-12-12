@@ -32,6 +32,13 @@ retain their independent Git repositories. No migration commits or pushes are
 made automatically. Existing script namespaces inside each app are retained for
 compatibility, for example `Appeal/Utilities/Game_Editor/Main.Appeal`.
 
+Each app owns its authoring assets under `<app>/Assets/`; keep source models,
+textures, native project files, provenance, and asset validation helpers together
+there. Game Editor's actor and wardrobe sources live in
+`Apps/Utility/Game_Editor/Assets/`. Runtime-ready copies remain in the app's
+`Graphics/` and other resource folders. Do not create a shared engine-root
+`Assets/` folder for app content.
+
 ## App manifests and launch
 
 ```json

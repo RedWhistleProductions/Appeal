@@ -7,12 +7,16 @@ for entry in [
  root/'Modules/Appeal_Module_Graphics/Graphics_Examples/Appeal/Examples/Graphics/Actor_Editor.Appeal',
  root/'Apps/Utility/Game_Editor/Appeal/Utilities/Game_Editor/Actor_Editor/Main.Appeal',
  root/'Apps/Utility/Game_Editor/Appeal/Utilities/Game_Editor/Actor_Editor/Human_v0_3/Main.Appeal',
+ root/'Apps/Utility/Game_Editor/Appeal/Utilities/Game_Editor/Actor_Editor/Wardrobes/Main.Appeal',
 ]:
  body=entry.read_text().split('Loop While Var AE_Open == 1',1)[1]
  assert body.index('Graphics GUI_Begin_Frame') < body.index('Graphics GUI_Begin_Window'), entry
 _temp=tempfile.TemporaryDirectory(prefix='Appeal_Actor_Host_')
 work=Path(_temp.name)
 resources=work/'ActorResources';scripts=resources/'Appeal';scripts.mkdir(parents=True,exist_ok=True)
+app=root/'Apps/Utility/Game_Editor'
+shutil.copytree(app/'Appeal/Libraries/Actors',scripts/'Libraries/Actors')
+shutil.copytree(app/'Graphics/Textures/Kingdoms_Unknown/Wardrobes',resources/'Graphics/Textures/Kingdoms_Unknown/Wardrobes')
 meshes=resources/'Graphics/Meshes';meshes.mkdir(parents=True)
 for path in (root/'Plugins/Graphics/Appeal_SDL2_Modern_OpenGL_Graphics/Tests/Fixtures').glob('*.glb'):shutil.copy2(path,meshes/path.name)
 script='''Add_Dynamic_Module Graphics Appeal_SDL2_Modern_OpenGL_Graphics

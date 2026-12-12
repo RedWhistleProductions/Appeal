@@ -29,6 +29,8 @@ class Appeal
     bool Failed = false;
     bool Done = false;
     bool Debug_Mode = false;
+    // Opt-in for development workers; legacy scripts keep permissive dispatch.
+    bool Strict_Commands = false;
     ~Appeal();
 
     //Default Folder Paths
@@ -58,6 +60,9 @@ class Appeal
     bool Add_Script(std::string Name);
     void Run();
     void Run(std::string Name);
+    // Worker-only boundary: keep variables/modules/functions, release source
+    // frames and file handles so external editors can atomically replace files.
+    void Finish_Test_Run();
     std::vector<std::string> Preprocess_Expression(const std::vector<std::string> &Script);
 
 

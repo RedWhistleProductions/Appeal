@@ -119,6 +119,10 @@ namespace
         {
             return Name;
         }
+        if(Ends_With(Name, ".appeal"))
+        {
+            return std::filesystem::path(Name).is_absolute() ? Name : Appeal_Folder + "/" + Name;
+        }
 
         std::string Named_File = Name + ".Appeal";
         if(File_Exists(Named_File))
@@ -167,11 +171,21 @@ void Appeal::Set_Resource_Folder(std::string Folder)
     Appeal_Folder=Resource_Folder+"/Appeal";
     Storage_Root=Resource_Folder;
     Data_Manager.Variables["Appeal_Home"]=Installation_Folder;
+#ifdef _WIN32
+    Data_Manager.Variables["Appeal_Platform"]="Windows";
+#else
+    Data_Manager.Variables["Appeal_Platform"]="Linux";
+#endif
     Data_Manager.Variables["Appeal_Apps_Folder"]=Apps::Library().generic_string();
     Data_Manager.Variables["Appeal_Data_Folder"]=Apps::User_Data().generic_string();
     Data_Manager.Variables["Appeal_Examples_Folder"]=Installation_Folder+"/Resources/Examples";
     Data_Manager.Variables["Project_Id"]="";
     Data_Manager.Variables["Project_Folder"]=Project_Folder;
+#ifdef _WIN32
+    Data_Manager.Variables["Appeal_Executable"]=(std::filesystem::path(Installation_Folder)/"Appeal.exe").generic_string();
+#else
+    Data_Manager.Variables["Appeal_Executable"]=(std::filesystem::path(Installation_Folder)/"Appeal").generic_string();
+#endif
     Data_Manager.Variables["App_Folder"]=App_Folder;
     Data_Manager.Variables["App_Resources"]=Resource_Folder;
     Data_Manager.Variables["App_Storage_Root"]=Storage_Root;
@@ -223,7 +237,7 @@ std::string Appeal::Resolve_Script(const std::string &Name)
 {
     if(!App_Folder.empty()&&!std::filesystem::path(Name).is_absolute()){
         auto named=Name;
-        if(!Ends_With(named,".Appeal")&&!Ends_With(named,".AppealC"))named+=".Appeal";
+        if(!Ends_With(named,".Appeal")&&!Ends_With(named,".appeal")&&!Ends_With(named,".AppealC"))named+=".Appeal";
         auto script=std::filesystem::path(Appeal_Folder)/named;
         if(std::filesystem::is_regular_file(script))return script.generic_string();
         auto relative=std::filesystem::path(App_Folder)/named;
@@ -413,6 +427,13 @@ void Appeal::Run(std::string Script)
             Run();
         }
     }
+}
+
+void Appeal::Finish_Test_Run()
+{
+    if(Preprocessor != nullptr) throw std::runtime_error("Cannot finish an active script context");
+    Data_Manager.Data_Sources.Clear();
+    Appeal_Scripts.Clear();
 }
 
 std::vector<std::string> Appeal::Preprocess_Expression(const std::vector<std::string> &Script)
@@ -860,6 +881,7 @@ void Appeal::Run_Commands()
                 }
                 else
                 {
+                    if(Strict_Commands) throw std::runtime_error("Unknown command: " + Command);
                     if(Debug_Mode) std::cout << "\tCommand Not Found: " << Command << std::endl;
                     if(Preprocessor->Results != nullptr)
                         throw std::runtime_error("Unknown expression command: " + Command);

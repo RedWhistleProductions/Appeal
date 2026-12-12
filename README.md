@@ -1,5 +1,11 @@
 # Appeal
 
+The [Bananas Storyboard utility](Apps/Utility/Storyboard/README.md) creates project-local
+story graphs backed by real Appeal scripts. Launch with
+`Appeal.exe --storyboard Apps/Games/Kingdoms_Unknown`. The utility now runs in
+Appeal with native ImGui controls and is also available in Game Editor's
+Components toolbar; Python is not required to run it.
+
 Appeal is a general use programming language, with a limited set of commands, designed to be expanded through the use of Modules, Plugins, and Extensions. Please see the documentation for details.
 
 ## About Modules and Plugins
@@ -9,7 +15,7 @@ Appeal Libraries come in 2 parts a Module and a Plugin. Each Module extends the 
 An Extension works like a Module with a built in Plugin. Extensions allow a specific C or C++ library to be ported to Appeal, or for a C or C++ app to be interfaced with Appeal.
 
 ## Installing Modules
-Create a folder with the name of the Module inside the Modules folder found inside the Resources folder. Copy the file(s) here. Optionally you can git clone the source in this folder and type make.
+Keep each module and all of its source code in `Modules/<module name>/` at the project root, for example `Modules/Appeal_Module_Files/src/`. Clone the module repository directly into that module folder and run `make` there. Its documentation, packaging files, examples, and Test plugin belong in the same module folder.
 
 ## Installing Plugins
 Install the coresponding Module first, then create a folder for the plugin inside the folder for the coresponding Module. Copy the file(s) here. Optionally you can git clone the source in this folder and type make.
@@ -74,3 +80,7 @@ Start Browser with `Appeal.exe`, or open a project folder / App.json / ZIP direc
 Open Kingdoms Unknown assets in the editor with
 `Appeal.exe Apps/Utility/Game_Editor --project Apps/Game/Kingdoms_Unknown`.
 Its gameplay script has not been started.
+
+### Native App Browser
+
+`make -f Makefile app-browser` builds the Native_GUI adapter and platform backend, then opens `Apps/Utility/App_Browser`. It lists app icons directly from `Apps`, with keyboard and controller navigation. Windows uses Win32 common controls; Linux uses GTK 3 and SDL2 (development packages required). See the module and app README files for the script API and verification limits.

@@ -1,0 +1,24 @@
+{
+  "models": "WardrobeUV1, installed bytes match source",
+  "selector": "all 15 trade callbacks on both actors; manifest IDs, texture paths and RGB multipliers verified",
+  "customization": "skin color and body morph retained",
+  "textures": {
+    "Apothecary_Tunic.png": "8afc0acb10cbaa49dc89ccda0e06e588e604f23551fa59380e14f27be8fb9918",
+    "Assassin_Tunic.png": "eb20b4f291a016cc31e5152b5b464796275851a9885825bbab49b8b262ab7264",
+    "Carpenter_Tunic.png": "fd967d262a742a6874ff954e41719f1e3336ae65d8683ab44586257a2ba43374",
+    "Cook_Tunic.png": "258c6b748b7e1af1061aa083d7e8d81c1f07eae236b3d9cd6cb8ed65d335de1b",
+    "Farmer_Tunic.png": "dceaf4d6d2dc8507ce52873a201a3921505244fdf86868a598003885e079e44b",
+    "Fisherman_Tunic.png": "32cbc85a874b467f13cd9e61174c997e84a7500325dd443d105fb45c92a58691",
+    "Hunter_Tunic.png": "981601b544c031d4f3e30e1963edf911bc7f5d83fc9d136e08673ba862b31744",
+    "Knight_Tunic.png": "ca2f16045b6974627133795b14aeb2088f1259728888b549d6a0bab921d3cee0",
+    "Merchant_Tunic.png": "2c1058aca6951af1d1a0faa5c1bfa4edcbf96e8db52cd0f67e037f6ad3740805",
+    "Miner_Tunic.png": "121fb87838ae0e5c148085ce6283b45ba3b808607922a098c8000b62a940a188",
+    "Rancher_Tunic.png": "6b8a0bf73eb33637127b4f5f7b9023b78abebb49d552496f264aae89d4bd770f",
+    "Shared_Cloth.png": "a52d167f9f621f049bda9b25b521ea7e620f167b621263d3e4ae3f0c51798895",
+    "Shared_Leather.png": "efde145af879ecb67974fb8aa4fd18df714e282f34ff132f245c22ac03ece054",
+    "Shepherd_Tunic.png": "c028cefe62ebbb34f5e4c0dd2341ce3dcd0ce84b77b2f2393f5edbd6df4f0ff5",
+    "Smith_Tunic.png": "74a945d8a43ba6cfb7a8db5ffae7b31d91c9e75b7c8e91dc1c511509aa406411",
+    "Tailor_Tunic.png": "9f683f2a16eaceb8be758ed89a9ff983cc9c13b6aac2e17cc2c9f39a35202a4b",
+    "Tinker_Tunic.png": "0203e9f9d033f488a16f55909a2bc628282c8f7ee545a085e526421b35ac5260"
+  }
+}

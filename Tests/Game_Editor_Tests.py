@@ -96,5 +96,24 @@ Set_Var_Global Check_Name Graphics.GUI.GE_New_Name_Control.Value
 Print Var Check_Name
 Graphics Close_All
 """)==['GUI_Game','Level','Game','GUI_Game']
+    assert run(folder,f"""
+Graphics Add_Window Main "Embedded Storyboard test" 1280 800
+Graphics Set_GUI_Docking True
+Graphics Set_GUI_Editor_Mode True
+Graphics Set_GUI_Visible True
+Set_Var GE_Project_Target "{folder.as_posix()}"
+Set_Var GE_Mode Game
+Call GE_Storyboard_Open
+Call LE_Workspace
+Graphics Render
+Graphics Update
+Print Var GE_Show_Storyboard
+Set_Var Embedded_Node (Graphics GUI_Storyboard_Command GE_Story Create "Embedded scene")
+Print (Graphics GUI_Storyboard_Value GE_Story Node_Count)
+Call GE_Storyboard_Close
+Print Var GE_Show_Storyboard
+Graphics Close_All
+""")==['1','1','0']
+    assert (folder/'Docs/Storyboards/storyboard.json').is_file()
     print('GAME_EDITOR_TESTS_PASSED')
 finally:script.unlink(missing_ok=True)

@@ -16,7 +16,7 @@ import time
 import zlib
 
 root = Path(__file__).resolve().parents[1]
-asset = root / 'Assets/Actors/Human_v0_2'
+asset = root / 'Apps/Utility/Game_Editor/Assets/Actors/Human_v0_2'
 app = root / 'Apps/Utility/Game_Editor'
 plugin = root / 'Plugins/Graphics/Appeal_SDL2_Modern_OpenGL_Graphics'
 env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ.get('PATH', ''))

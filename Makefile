@@ -70,6 +70,18 @@ test: $(OBJ_DIR)/Preprocessor_Tests$(EXE_EXT) $(OBJ_DIR)/Named_List_Memory_Tests
 	./$(OBJ_DIR)/Preprocessor_Tests$(EXE_EXT)
 	./$(OBJ_DIR)/Named_List_Memory_Tests$(EXE_EXT)
 
+# Runtime is native Appeal; Python is only the integration-test runner.
+storyboard-components:
+	$(MAKE) -C Modules/Appeal_Module_Graphics -f Makefile
+	$(MAKE) -C Plugins/Graphics/Appeal_SDL2_Legacy_OpenGL_Graphics -f Makefile
+	$(MAKE) -C Plugins/Graphics/Appeal_SDL2_Modern_OpenGL_Graphics -f Makefile
+
+test-storyboard: $(TARGET) storyboard-components
+	python Tests/Storyboard_Tests.py
+
+storyboard: $(TARGET) storyboard-components
+	./$(TARGET) --storyboard
+
 # Compile Windows resource files
 $(OBJ_DIR)/%.res: $(SRC_DIR)/%.rc
 	@mkdir -p $(OBJ_DIR)
@@ -79,4 +91,21 @@ $(OBJ_DIR)/%.res: $(SRC_DIR)/%.rc
 clean:
 	rm -rf $(OBJ_ROOT) $(TARGET)
 
-.PHONY: all install clean test
+.PHONY: all install clean test test-storyboard storyboard storyboard-components
+
+# Native desktop App Browser (GTK 3 + SDL2 development packages on Linux).
+ifeq ($(OS),Windows_NT)
+NATIVE_GUI_PLUGIN = Appeal_Win32_Native_GUI
+else
+NATIVE_GUI_PLUGIN = Appeal_GTK_Native_GUI
+endif
+native-gui-components:
+	$(MAKE) -C Modules/Appeal_Module_Native_GUI -f Makefile
+	$(MAKE) -C Plugins/Native_GUI/$(NATIVE_GUI_PLUGIN) -f Makefile
+app-browser: $(TARGET) native-gui-components
+	./$(TARGET) Apps/Utility/App_Browser
+.PHONY: native-gui-components app-browser
+
+test-native-gui: $(TARGET) native-gui-components
+	python Tests/Native_GUI_Tests.py
+.PHONY: test-native-gui

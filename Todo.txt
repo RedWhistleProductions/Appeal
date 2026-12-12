@@ -1,6 +1,14 @@
-script editor
-Object Collision
-create characters
-create FSM AI for npcs and bad guys
-add attacks, damage, fuel, items, etc
-Add Voice Chat
+[x] Create Native_GUI module and separate Windows Win32 and Linux GTK plugins.
+    Native window, app icon view, selection/events and message dialogs implemented.
+    Windows build and runtime verified; Linux and physical controller checks remain unverified.
+
+[x] Copy Browser to Apps/Utility/App_Browser.
+    Root: Appeal_Home/Apps. App icon tiles replace category folders.
+    Keyboard, mouse and controller navigation implemented.
+    Windows selection and launch verified; regression test passes.
+
+[ ] Commit and push each repository in the project.
+    Local commits prepared; remote publication blocked by automatic approval review.
+    Publication verification report: Obj/Repository_Publish_Report.json.
+
+Implementation and verification details: Docs/Native_GUI.md.

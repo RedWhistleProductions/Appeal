@@ -16,7 +16,7 @@ import time
 import zlib
 
 root = Path(__file__).resolve().parents[1]
-asset = root / 'Assets/Actors/Human_v0_3'
+asset = root / 'Apps/Utility/Game_Editor/Assets/Actors/Human_v0_3'
 app = root / 'Apps/Utility/Game_Editor'
 plugin = root / 'Plugins/Graphics/Appeal_SDL2_Modern_OpenGL_Graphics'
 env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ.get('PATH', ''))
@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory(prefix='Appeal_Human_Engineering_') as folder:
         shutil.copy2(asset / name, isolated / name)
     shutil.copytree(asset / 'Exports', isolated / 'Exports')
     subprocess.run(['python', str(isolated / 'Validate_Humans.py')], check=True, env=env)
-    subprocess.run(['python', str(isolated/'Validate_Compatibility_v0_2.py'), '--baseline', str(root/'Assets/Actors/Human_v0_2')], check=True, env=env)
+    subprocess.run(['python', str(isolated/'Validate_Compatibility_v0_2.py'), '--baseline', str(root/'Apps/Utility/Game_Editor/Assets/Actors/Human_v0_2')], check=True, env=env)
     manifest = json.loads((asset / 'manifest.json').read_text())
     resources = temp / 'Resources'
     meshes = resources / 'Graphics/Meshes'
@@ -108,6 +108,8 @@ for variant in ['Male_v0_3','Female_v0_3']:
     shutil.copytree(app/'Graphics/Meshes/Actors/Human_v0_3', meshes/'Actors/Human_v0_3')
     scripts = resources/'Appeal'
     scripts.mkdir()
+    shutil.copytree(app/'Appeal/Libraries/Actors',scripts/'Libraries/Actors')
+    shutil.copytree(app/'Graphics/Textures/Kingdoms_Unknown/Wardrobes',resources/'Graphics/Textures/Kingdoms_Unknown/Wardrobes')
     body = candidate.read_text().replace('Loop While Var AE_Open == 1', 'Set_Var AE_Check_Frame 0\nLoop While Var AE_Check_Frame < 4').replace('    Graphics Update', '    Set_Var AE_Check_Frame (Add Var AE_Check_Frame 1)\n    Graphics Update')
     profile, restored = temp/'Candidate.profile', temp/'Restored.profile'
     body = body.replace('Graphics Close_All', f'''Print (Graphics Actor_Info Female Clips)
