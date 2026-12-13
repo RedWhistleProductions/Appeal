@@ -83,6 +83,8 @@ storyboard: $(TARGET) storyboard-components
 	./$(TARGET) --storyboard
 
 # Compile Windows resource files
+$(OBJ_DIR)/AppIcon.res: $(SRC_DIR)/AppIcon.ico
+
 $(OBJ_DIR)/%.res: $(SRC_DIR)/%.rc
 	@mkdir -p $(OBJ_DIR)
 	$(WINDRES) $< -O coff -o $@
