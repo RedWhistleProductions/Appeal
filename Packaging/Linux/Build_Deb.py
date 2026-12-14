@@ -17,7 +17,8 @@ with tempfile.TemporaryDirectory(prefix='appeal-deb-') as temporary:
  for p in stage.rglob('*'):
   if p.is_dir():p.chmod(0o755)
   else:p.chmod(0o755 if p==launcher or p==engine/'Appeal' else 0o644)
- destination=release/f'appeal_{version}_amd64.deb'
+ filename_version=version.replace('~','.')
+ destination=release/f'appeal_{filename_version}_amd64.deb'
  subprocess.run(['dpkg-deb','-Zgzip','--root-owner-group','--build',str(stage),str(destination)],check=True)
  (release/'Linux-Dependencies.txt').write_text(deps+', libarchive-tools\n')
  print(destination)

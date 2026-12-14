@@ -5,7 +5,7 @@ Use the amd64 Debian installer from the 1.0.0-beta.2 GitHub release. Mint 21.x u
 From the directory containing the download:
 
 ```sh
-sudo apt install ./appeal_1.0.0~beta2_amd64.deb
+sudo apt install ./appeal_1.0.0.beta2_amd64.deb
 appeal --help
 appeal
 ```
