@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory(prefix='Release_Install_',dir=ROOT/'Tests') as 
   exists=target.exists();result=run('--install',release/record['archive'],ok=not exists)
   if exists:assert 'already installed' in result.stderr,result.stderr
   assert (target/(record['id']+'.dll')).is_file()
-  if record['kind']=='Module':assert (engine/'Resources/Examples'/manifest['examples']).is_dir()
+  if record['kind']=='Module' and manifest.get('examples'):assert (engine/'Resources/Examples'/manifest['examples']).is_dir()
  # Every installed standard plugin is loaded using only the installed runtime.
  for record in [r for r in components if r['kind']=='Plugin']:
   print('Loading '+record['id'],flush=True)
@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory(prefix='Release_Install_',dir=ROOT/'Tests') as 
   if module=='World':body+='World Create Probe\nWorld Close_Scene Probe\n'
   if module=='Mechanics':body+='Mechanics Select Probe\nMechanics Walk\n'
   script.write_text(body+'Print PLUGIN_LOADED\nDone\n')
-  result=run(script);assert 'PLUGIN_LOADED' in result.stdout,(record['id'],result.stdout)
+  result=run(script);assert 'PLUGIN_LOADED' in result.stdout and 'Error:' not in result.stdout,(record['id'],result.stdout)
  # Install a real editor app, then launch its core against a game project.
  editor=next(r for r in records if r['kind']=='App' and r['id']=='Game_Editor');result=run('--install',release/editor['archive']);editor_path=Path(result.stdout.strip())
  assert json.loads((editor_path/'App.json').read_text())['id']=='Game_Editor'

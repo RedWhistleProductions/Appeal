@@ -1,5 +1,8 @@
 #define MyAppName "Appeal"
-#define MyAppVersion "1.0.0-beta.1"
+#define MyAppVersion "1.0.0-beta.2"
+#ifndef PackageStage
+#define PackageStage "..\..\Dist\Project_Resource_Release\Staging\Appeal"
+#endif
 #define MyAppPublisher "Red Whistle"
 #define MyAppExeName "Appeal.exe"
 
@@ -14,11 +17,11 @@ DisableProgramGroupPage=yes
 ChangesAssociations=yes
 OutputDir=..\..\Dist
 OutputBaseFilename=Appeal-{#MyAppVersion}-windows-x64-installer
-Compression=lzma
+Compression=lzma2/fast
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-SetupIconFile=..\..\Resources\Examples\Getting_Started\Graphics\Icons\red_whistle_icon.ico
+SetupIconFile=..\..\Source\AppIcon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
 [Tasks]
@@ -32,7 +35,7 @@ Root: HKA; Subkey: "Software\Classes\Appeal.AppPackage\DefaultIcon"; ValueType: 
 Root: HKA; Subkey: "Software\Classes\Appeal.AppPackage\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Tasks: associateapkg
 
 [Files]
-Source: "..\..\Dist\Project_Resource_Release\Staging\Appeal\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#PackageStage}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\Appeal"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"

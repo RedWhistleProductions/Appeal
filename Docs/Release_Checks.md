@@ -1,3 +1,22 @@
+# 1.0.0-beta.2 release checks - 2026-12-13
+
+This release targets Windows x64 and Linux Mint 21.x / Ubuntu 22.04 amd64.
+
+- Windows: 14 modules and 18 standard plugins rebuilt. Clean staged runtime loads every plugin without lifecycle errors; installed Game Editor opens a separate project.
+- Windows Inno installer: temporary installation and installed executable launch passed; test installation removed with the uninstaller. The refreshed installer contains the Native GUI constructor export.
+- Linux: all 14 modules and 18 standard plugins compiled against Ubuntu 22.04. Core preprocessor and named-list tests passed.
+- Linux portable runtime: all plugins loaded; both graphics backends created real OpenGL contexts under Xvfb/software rendering; Game Editor installed from ZIP and opened a separate project.
+- Linux .deb: installed in a fresh Ubuntu 22.04 runtime container using only declared runtime dependencies plus test tools. All plugins loaded; Network TCP/ECHO round trip passed; GTK App Browser remained open without startup errors. The startup probe terminates the test app after four seconds; it does not verify manual window closing or input.
+- Windows Network test kit: loopback ECHO round trip passed.
+
+The runtime includes Browser, Package Manager, App Browser and Storyboard. Game Editor is a separate app ZIP. All standard modules/plugins, including Network, ship in each full runtime/installer. FreeCAD and unfinished Kingdoms Unknown gameplay are excluded.
+
+Mint desktop GPU drivers, keyboard/mouse/controller interaction, manual window closing and physical Windows-to-Mint networking still require user testing. Linux tests use containers and software rendering. The Windows installer is unsigned. Flatpak was not built or certified.
+
+See [Mint installation and network testing](Linux_Mint_Testing.md). Earlier validation notes follow as historical records.
+
+---
+
 # Project-resource migration validation
 
 Validated locally on Windows x64, 2026-11-27. These are unpublished candidates,

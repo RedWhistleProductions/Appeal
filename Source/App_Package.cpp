@@ -106,6 +106,10 @@ bool Open_Document(const fs::path &file){
 static std::string Tar(){
 #ifdef _WIN32
  wchar_t dir[MAX_PATH];auto n=GetSystemDirectoryW(dir,MAX_PATH);if(n)return (fs::path(dir)/"tar.exe").u8string();
+#else
+ // GNU tar cannot read ZIP/.apkg archives. libarchive handles every supported
+ // package format using the same listing and path validation as Windows tar.
+ return "bsdtar";
 #endif
  return "tar";
 }
@@ -202,11 +206,7 @@ fs::path Install(const fs::path &source){auto root=Package_Root(fs::absolute(sou
  }catch(...){fs::remove_all(stage);if(!exampleStage.empty())fs::remove_all(exampleStage);if(installed)fs::remove_all(dest);throw;}
 }
 void Create_Zip(const fs::path &source,const fs::path &output){auto root=fs::canonical(source);if(!App_Root(root)&&!fs::exists(root/"Package.json"))throw std::runtime_error("Package requires Appeal/Main.Appeal, App.json or Package.json");auto target=fs::absolute(output);if(Within(root,target))throw std::runtime_error("Output archive must be outside the project");if(fs::exists(target))throw std::runtime_error("Output archive already exists");if(!target.parent_path().empty())fs::create_directories(target.parent_path());auto stage=Unique(User_Data()/"Cache");try{Tree(root,stage);std::string errors;
-#ifdef _WIN32
  std::vector<std::string> args{Tar(),"-a","-cf",target.u8string(),"-C",stage.u8string(),"."};
-#else
- std::vector<std::string> args{"zip","-qr",target.u8string(),"."};
-#endif
  if(Process(args,&errors,stage)!=0)throw std::runtime_error("Cannot create ZIP: "+errors);
  fs::remove_all(stage);}catch(...){fs::remove_all(stage);fs::remove(target);throw;}}
 }

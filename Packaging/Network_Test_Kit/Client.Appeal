@@ -1,0 +1,11 @@
+Add_Dynamic_Module Network Appeal_SDL2_Network
+Network Debug On
+Print "Enter the server computer's LAN IPv4 address:"
+Read_Line Server_IP Reading
+Network Configure ECHO Var Server_IP 34567
+Network Connect ECHO
+Network Send ECHO APPEAL_LAN_TEST
+Network Receive ECHO
+Network Disconnect ECHO
+Print "Success requires an echoed APPEAL_LAN_TEST line above."
+Done

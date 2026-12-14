@@ -1,0 +1,14 @@
+Add_Dynamic_Module Network Appeal_SDL2_Network
+Network Debug On
+Network Disable HTTP
+Network Disable CHAT
+Network Disable APPEAL
+Network Configure ECHO 0.0.0.0 34567
+Network Server
+Print "Server running (1 means yes):"
+Print (Network Is_Server_Running)
+Print "ECHO_READY: TCP port 34567. Press Enter to stop."
+Read_Line Stop Reading
+Network Stop_Server
+Done
+
